@@ -287,7 +287,7 @@
                     </div>
                     <button id="logoutBtn" class="flex items-center text-gray-600 hover:text-red-500 btn-transition">
                         <i class="fa fa-sign-out mr-2"></i>
-                        <span class="hidden sm:inline">退出</span>
+                        <span class="hidden sm:inline">退�?/span>
                     </button>
                 </div>
             </div>
@@ -295,7 +295,7 @@
         
         <!-- 主内容区 -->
         <div class="flex pt-16">
-            <!-- 侧边栏 -->
+            <!-- 侧边�?-->
             <aside id="sidebar" class="fixed left-0 top-16 bottom-0 w-64 bg-gradient-to-b from-indigo-500 to-purple-600 text-white mobile-sidebar md:translate-x-0">
                 <div class="p-4">
                     <div class="mb-6 md:hidden">
@@ -308,7 +308,7 @@
                     <nav class="space-y-2">
                         <a href="#" class="sidebar-item active flex items-center px-4 py-3 rounded-lg" data-page="dashboard">
                             <i class="fa fa-dashboard mr-3"></i>
-                            <span>仪表盘</span>
+                            <span>仪表�?/span>
                         </a>
                         <a href="#" class="sidebar-item flex items-center px-4 py-3 rounded-lg" data-page="students">
                             <i class="fa fa-users mr-3"></i>
@@ -334,12 +334,12 @@
                 </div>
             </aside>
             
-            <!-- 主内容 -->
+            <!-- 主内�?-->
             <main class="flex-1 ml-0 md:ml-64 p-4 md:p-6">
-                <!-- 仪表盘页面 -->
+                <!-- 仪表盘页�?-->
                 <div id="dashboardPage" class="page">
                     <div class="animate-fadeIn">
-                        <h2 class="text-2xl font-bold text-gray-800 mb-6">仪表盘</h2>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">仪表�?/h2>
                         
                         <!-- 统计卡片 -->
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -370,7 +370,7 @@
                             <div class="bg-white rounded-xl shadow-md p-6 card-hover">
                                 <div class="flex items-center justify-between">
                                     <div>
-                                        <p class="text-gray-500 text-sm">本月考勤率</p>
+                                        <p class="text-gray-500 text-sm">本月考勤�?/p>
                                         <p id="attendanceRate" class="text-3xl font-bold text-gray-800 mt-2">0%</p>
                                     </div>
                                     <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
@@ -402,7 +402,7 @@
                             </div>
                             
                             <div class="bg-white rounded-xl shadow-md p-6 card-hover">
-                                <h3 class="text-lg font-semibold text-gray-800 mb-4">各班级平均成绩</h3>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">各班级平均成�?/h3>
                                 <div class="h-64">
                                     <canvas id="classAverageChart"></canvas>
                                 </div>
@@ -416,7 +416,7 @@
                     <div class="animate-fadeIn">
                         <h2 class="text-2xl font-bold text-gray-800 mb-6">学生管理</h2>
                         
-                        <!-- 搜索和筛选 -->
+                        <!-- 搜索和筛�?-->
                         <div class="bg-white rounded-xl shadow-md p-4 mb-6">
                             <div class="flex flex-col md:flex-row gap-4">
                                 <div class="flex-1">
@@ -426,14 +426,14 @@
                                         </span>
                                         <input type="text" id="studentSearch" 
                                                class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                               placeholder="搜索学生姓名或学号...">
+                                               placeholder="搜索学生姓名或学�?..">
                                     </div>
                                 </div>
                                 
                                 <div class="w-full md:w-48">
                                     <select id="studentClassFilter" 
                                             class="w-full py-2 px-3 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
-                                        <option value="">所有班级</option>
+                                        <option value="">所有班�?/option>
                                     </select>
                                 </div>
                                 
@@ -448,7 +448,7 @@
                         <div id="batchActions" class="bg-white rounded-xl shadow-md p-4 mb-6 hidden">
                             <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                                 <p class="text-gray-700">
-                                    已选择 <span id="selectedCount" class="font-bold text-indigo-600">0</span> 个学生
+                                    已选择 <span id="selectedCount" class="font-bold text-indigo-600">0</span> 个学�?
                                 </p>
                                 <button id="deleteSelectedBtn" 
                                         class="bg-red-500 text-white px-4 py-2 rounded-lg font-medium btn-transition hover:bg-red-600">
@@ -478,7 +478,7 @@
                                         </tr>
                                     </thead>
                                     <tbody id="studentsTableBody">
-                                        <!-- 学生数据将通过JavaScript动态生成 -->
+                                        <!-- 学生数据将通过JavaScript动态生�?-->
                                     </tbody>
                                 </table>
                             </div>
@@ -529,7 +529,7 @@
                                         </tr>
                                     </thead>
                                     <tbody id="coursesTableBody">
-                                        <!-- 课程数据将通过JavaScript动态生成 -->
+                                        <!-- 课程数据将通过JavaScript动态生�?-->
                                     </tbody>
                                 </table>
                             </div>
@@ -547,14 +547,14 @@
                     <div class="animate-fadeIn">
                         <h2 class="text-2xl font-bold text-gray-800 mb-6">成绩管理</h2>
                         
-                        <!-- 筛选条件 -->
+                        <!-- 筛选条�?-->
                         <div class="bg-white rounded-xl shadow-md p-4 mb-6">
                             <div class="flex flex-col md:flex-row gap-4">
                                 <div class="w-full md:w-48">
                                     <label class="block text-sm font-medium text-gray-700 mb-2">选择班级</label>
                                     <select id="gradeClassFilter" 
                                             class="w-full py-2 px-3 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
-                                        <option value="">所有班级</option>
+                                        <option value="">所有班�?/option>
                                     </select>
                                 </div>
                                 
@@ -562,7 +562,7 @@
                                     <label class="block text-sm font-medium text-gray-700 mb-2">选择课程</label>
                                     <select id="gradeCourseFilter" 
                                             class="w-full py-2 px-3 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
-                                        <option value="">所有课程</option>
+                                        <option value="">所有课�?/option>
                                     </select>
                                 </div>
                                 
@@ -587,7 +587,7 @@
                             <div class="bg-white rounded-xl shadow-md p-6 card-hover">
                                 <div class="flex items-center justify-between">
                                     <div>
-                                        <p class="text-gray-500 text-sm">平均分</p>
+                                        <p class="text-gray-500 text-sm">平均�?/p>
                                         <p id="gradeAverage" class="text-3xl font-bold text-gray-800 mt-2">0</p>
                                     </div>
                                     <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
@@ -637,7 +637,7 @@
                                         </tr>
                                     </thead>
                                     <tbody id="gradesTableBody">
-                                        <!-- 成绩数据将通过JavaScript动态生成 -->
+                                        <!-- 成绩数据将通过JavaScript动态生�?-->
                                     </tbody>
                                 </table>
                             </div>
@@ -655,14 +655,14 @@
                     <div class="animate-fadeIn">
                         <h2 class="text-2xl font-bold text-gray-800 mb-6">考勤管理</h2>
                         
-                        <!-- 筛选条件 -->
+                        <!-- 筛选条�?-->
                         <div class="bg-white rounded-xl shadow-md p-4 mb-6">
                             <div class="flex flex-col md:flex-row gap-4">
                                 <div class="w-full md:w-48">
                                     <label class="block text-sm font-medium text-gray-700 mb-2">选择班级</label>
                                     <select id="attendanceClassFilter" 
                                             class="w-full py-2 px-3 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
-                                        <option value="">所有班级</option>
+                                        <option value="">所有班�?/option>
                                     </select>
                                 </div>
                                 
@@ -749,12 +749,12 @@
                                             <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">学号</th>
                                             <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">姓名</th>
                                             <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">班级</th>
-                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">状态</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">状�?/th>
                                             <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">操作</th>
                                         </tr>
                                     </thead>
                                     <tbody id="attendanceTableBody">
-                                        <!-- 考勤数据将通过JavaScript动态生成 -->
+                                        <!-- 考勤数据将通过JavaScript动态生�?-->
                                     </tbody>
                                 </table>
                             </div>
@@ -798,14 +798,14 @@
                                     <thead class="bg-gray-50">
                                         <tr>
                                             <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">ID</th>
-                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">用户名</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">用户�?/th>
                                             <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">姓名</th>
                                             <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">角色</th>
                                             <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">操作</th>
                                         </tr>
                                     </thead>
                                     <tbody id="usersTableBody">
-                                        <!-- 用户数据将通过JavaScript动态生成 -->
+                                        <!-- 用户数据将通过JavaScript动态生�?-->
                                     </tbody>
                                 </table>
                             </div>
@@ -826,18 +826,18 @@
         <div class="modal-overlay absolute inset-0"></div>
         <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
             <div id="modalContent" class="bg-white rounded-xl shadow-2xl w-full max-w-2xl animate-scaleIn">
-                <!-- 模态框内容将通过JavaScript动态生成 -->
+                <!-- 模态框内容将通过JavaScript动态生�?-->
             </div>
         </div>
     </div>
     
     <!-- 提示消息容器 -->
     <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2">
-        <!-- 提示消息将通过JavaScript动态生成 -->
+        <!-- 提示消息将通过JavaScript动态生�?-->
     </div>
     
     <script>
-        // 应用状态
+        // 应用状�?
         const App = {
             currentUser: null,
             currentPage: 'dashboard',
@@ -846,29 +846,409 @@
             grades: [],
             attendance: [],
             users: [
-                { id: 1, username: 'admin', password: 'admin123', role: 'admin', name: '管理员' },
+                { id: 1, username: 'admin', password: 'admin123', role: 'admin', name: '管理�? },
                 { id: 2, username: 'teacher', password: 'teacher123', role: 'teacher', name: '张老师' }
             ],
             selectedStudents: new Set()
         };
         
-        // 初始化示例数据
+        // ============================================
+        // 表单验证工具函数
+        // ============================================
+        
+        // 验证规则配置
+        const ValidationRules = {
+            username: {
+                minLength: 3,
+                maxLength: 20,
+                pattern: /^[a-zA-Z0-9_]+$/,
+                messages: {
+                    empty: '用户名不能为空',
+                    tooShort: '用户名至少3个字符',
+                    tooLong: '用户名最多20个字符',
+                    invalid: '用户名只能包含字母、数字和下划线',
+                    exists: '用户名已存在'
+                }
+            },
+            password: {
+                minLength: 6,
+                maxLength: 20,
+                pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)|(?=.*[a-z])(?=.*[A-Z])|(?=.*[a-z])(?=.*\d)|(?=.*[A-Z])(?=.*\d)/,
+                messages: {
+                    empty: '密码不能为空',
+                    tooShort: '密码至少6个字符',
+                    tooLong: '密码最多20个字符',
+                    weak: '密码强度不够，建议包含大小写字母、数字',
+                    invalid: '密码格式不正确'
+                }
+            },
+            name: {
+                minLength: 2,
+                maxLength: 20,
+                pattern: /^[\u4e00-\u9fa5a-zA-Z]+$/,
+                messages: {
+                    empty: '姓名不能为空',
+                    tooShort: '姓名至少2个字符',
+                    tooLong: '姓名最多20个字符',
+                    invalid: '姓名只能包含中文或英文字符'
+                }
+            },
+            studentId: {
+                minLength: 4,
+                maxLength: 20,
+                pattern: /^[a-zA-Z0-9]+$/,
+                messages: {
+                    empty: '学号不能为空',
+                    tooShort: '学号至少4个字符',
+                    tooLong: '学号最多20个字符',
+                    invalid: '学号只能包含字母和数字',
+                    exists: '学号已存在'
+                }
+            },
+            phone: {
+                pattern: /^1[3-9]\d{9}$/,
+                messages: {
+                    empty: '手机号不能为空',
+                    invalid: '请输入有效的手机号（11位数字，以1开头）'
+                }
+            },
+            score: {
+                min: 0,
+                max: 100,
+                messages: {
+                    empty: '成绩不能为空',
+                    invalid: '请输入0-100之间的数字'
+                }
+            },
+            credits: {
+                min: 1,
+                max: 10,
+                messages: {
+                    empty: '学分不能为空',
+                    invalid: '请输入1-10之间的数字'
+                }
+            },
+            courseId: {
+                minLength: 2,
+                maxLength: 10,
+                pattern: /^[a-zA-Z0-9]+$/,
+                messages: {
+                    empty: '课程编号不能为空',
+                    tooShort: '课程编号至少2个字符',
+                    tooLong: '课程编号最多10个字符',
+                    invalid: '课程编号只能包含字母和数字',
+                    exists: '课程编号已存在'
+                }
+            }
+        };
+        
+        // 验证用户名
+        function validateUsername(value, options = {}) {
+            const rules = ValidationRules.username;
+            const { checkExists = false, excludeId = null } = options;
+            
+            if (!value || value.trim() === '') {
+                return { valid: false, message: rules.messages.empty };
+            }
+            
+            value = value.trim();
+            
+            if (value.length < rules.minLength) {
+                return { valid: false, message: rules.messages.tooShort };
+            }
+            
+            if (value.length > rules.maxLength) {
+                return { valid: false, message: rules.messages.tooLong };
+            }
+            
+            if (!rules.pattern.test(value)) {
+                return { valid: false, message: rules.messages.invalid };
+            }
+            
+            // 检查是否已存在
+            if (checkExists) {
+                const exists = App.users.some(u => 
+                    u.username.toLowerCase() === value.toLowerCase() && 
+                    (excludeId === null || u.id !== excludeId)
+                );
+                if (exists) {
+                    return { valid: false, message: rules.messages.exists };
+                }
+            }
+            
+            return { valid: true };
+        }
+        
+        // 验证密码
+        function validatePassword(value, options = {}) {
+            const rules = ValidationRules.password;
+            const { allowEmpty = false } = options;
+            
+            // 允许为空（用于编辑用户时，密码可选）
+            if (allowEmpty && (!value || value.trim() === '')) {
+                return { valid: true };
+            }
+            
+            if (!value || value.trim() === '') {
+                return { valid: false, message: rules.messages.empty };
+            }
+            
+            if (value.length < rules.minLength) {
+                return { valid: false, message: rules.messages.tooShort };
+            }
+            
+            if (value.length > rules.maxLength) {
+                return { valid: false, message: rules.messages.tooLong };
+            }
+            
+            // 密码强度检查：至少包含两种类型（大小写字母、数字）
+            let strength = 0;
+            if (/[a-z]/.test(value)) strength++;
+            if (/[A-Z]/.test(value)) strength++;
+            if (/\d/.test(value)) strength++;
+            
+            if (strength < 2) {
+                return { valid: false, message: rules.messages.weak };
+            }
+            
+            return { valid: true };
+        }
+        
+        // 验证姓名
+        function validateName(value) {
+            const rules = ValidationRules.name;
+            
+            if (!value || value.trim() === '') {
+                return { valid: false, message: rules.messages.empty };
+            }
+            
+            value = value.trim();
+            
+            if (value.length < rules.minLength) {
+                return { valid: false, message: rules.messages.tooShort };
+            }
+            
+            if (value.length > rules.maxLength) {
+                return { valid: false, message: rules.messages.tooLong };
+            }
+            
+            if (!rules.pattern.test(value)) {
+                return { valid: false, message: rules.messages.invalid };
+            }
+            
+            return { valid: true };
+        }
+        
+        // 验证学号
+        function validateStudentId(value, options = {}) {
+            const rules = ValidationRules.studentId;
+            const { checkExists = false, excludeId = null } = options;
+            
+            if (!value || value.trim() === '') {
+                return { valid: false, message: rules.messages.empty };
+            }
+            
+            value = value.trim();
+            
+            if (value.length < rules.minLength) {
+                return { valid: false, message: rules.messages.tooShort };
+            }
+            
+            if (value.length > rules.maxLength) {
+                return { valid: false, message: rules.messages.tooLong };
+            }
+            
+            if (!rules.pattern.test(value)) {
+                return { valid: false, message: rules.messages.invalid };
+            }
+            
+            // 检查是否已存在
+            if (checkExists) {
+                const exists = App.students.some(s => 
+                    s.studentId === value && 
+                    (excludeId === null || s.id !== excludeId)
+                );
+                if (exists) {
+                    return { valid: false, message: rules.messages.exists };
+                }
+            }
+            
+            return { valid: true };
+        }
+        
+        // 验证手机号（可选）
+        function validatePhone(value) {
+            const rules = ValidationRules.phone;
+            
+            // 允许为空
+            if (!value || value.trim() === '') {
+                return { valid: true };
+            }
+            
+            value = value.trim();
+            
+            if (!rules.pattern.test(value)) {
+                return { valid: false, message: rules.messages.invalid };
+            }
+            
+            return { valid: true };
+        }
+        
+        // 验证成绩
+        function validateScore(value) {
+            const rules = ValidationRules.score;
+            
+            if (value === '' || value === null || value === undefined) {
+                return { valid: false, message: rules.messages.empty };
+            }
+            
+            const numValue = parseFloat(value);
+            
+            if (isNaN(numValue) || numValue < rules.min || numValue > rules.max) {
+                return { valid: false, message: rules.messages.invalid };
+            }
+            
+            return { valid: true };
+        }
+        
+        // 验证学分
+        function validateCredits(value) {
+            const rules = ValidationRules.credits;
+            
+            if (value === '' || value === null || value === undefined) {
+                return { valid: false, message: rules.messages.empty };
+            }
+            
+            const numValue = parseInt(value);
+            
+            if (isNaN(numValue) || numValue < rules.min || numValue > rules.max) {
+                return { valid: false, message: rules.messages.invalid };
+            }
+            
+            return { valid: true };
+        }
+        
+        // 验证课程编号
+        function validateCourseId(value, options = {}) {
+            const rules = ValidationRules.courseId;
+            const { checkExists = false, excludeId = null } = options;
+            
+            if (!value || value.trim() === '') {
+                return { valid: false, message: rules.messages.empty };
+            }
+            
+            value = value.trim();
+            
+            if (value.length < rules.minLength) {
+                return { valid: false, message: rules.messages.tooShort };
+            }
+            
+            if (value.length > rules.maxLength) {
+                return { valid: false, message: rules.messages.tooLong };
+            }
+            
+            if (!rules.pattern.test(value)) {
+                return { valid: false, message: rules.messages.invalid };
+            }
+            
+            // 检查是否已存在
+            if (checkExists) {
+                const exists = App.courses.some(c => 
+                    c.courseId === value && 
+                    (excludeId === null || c.id !== excludeId)
+                );
+                if (exists) {
+                    return { valid: false, message: rules.messages.exists };
+                }
+            }
+            
+            return { valid: true };
+        }
+        
+        // 验证班级名称
+        function validateClassName(value) {
+            if (!value || value.trim() === '') {
+                return { valid: false, message: '班级不能为空' };
+            }
+            
+            value = value.trim();
+            
+            if (value.length < 2) {
+                return { valid: false, message: '班级名称至少2个字�? };
+            }
+            
+            if (value.length > 30) {
+                return { valid: false, message: '班级名称最�?0个字�? };
+            }
+            
+            // 允许中文、数字、括号、空格、横杠、圆点等
+            const pattern = /^[\u4e00-\u9fa5a-zA-Z0-9()（）\s\-·]+$/;
+            if (!pattern.test(value)) {
+                return { valid: false, message: '班级名称格式不正�? };
+            }
+            
+            return { valid: true };
+        }
+        
+        // 显示错误信息
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.classList.remove('hidden');
+            }
+        }
+        
+        // 隐藏错误信息
+        function hideError(elementId) {
+            const errorElement = document.getElementById(elementId);
+            if (errorElement) {
+                errorElement.classList.add('hidden');
+            }
+        }
+        
+        // 添加输入框实时验�?
+        function addRealTimeValidation(inputId, errorId, validateFn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            
+            // blur事件时验�?
+            input.addEventListener('blur', function() {
+                const result = validateFn(this.value);
+                if (result.valid) {
+                    hideError(errorId);
+                } else {
+                    showError(errorId, result.message);
+                }
+            });
+            
+            // input事件时清除错误（用户正在输入�?
+            input.addEventListener('input', function() {
+                hideError(errorId);
+            });
+        }
+        
+        // ============================================
+        // 表单验证工具函数结束
+        // ============================================
+        
+        // 初始化示例数�?
         function initSampleData() {
-            // 检查是否已有数据
+            // 检查是否已有数�?
             if (localStorage.getItem('students') && localStorage.getItem('students').length > 2) {
                 return;
             }
             
             // 示例学生数据
             const sampleStudents = [
-                { id: 1, studentId: '2024001', name: '张三', class: '高一(1)班', gender: '男', phone: '13800138001' },
-                { id: 2, studentId: '2024002', name: '李四', class: '高一(1)班', gender: '男', phone: '13800138002' },
-                { id: 3, studentId: '2024003', name: '王五', class: '高一(2)班', gender: '女', phone: '13800138003' },
-                { id: 4, studentId: '2024004', name: '赵六', class: '高一(2)班', gender: '男', phone: '13800138004' },
-                { id: 5, studentId: '2024005', name: '孙七', class: '高一(1)班', gender: '女', phone: '13800138005' },
-                { id: 6, studentId: '2024006', name: '周八', class: '高一(3)班', gender: '男', phone: '13800138006' },
-                { id: 7, studentId: '2024007', name: '吴九', class: '高一(3)班', gender: '女', phone: '13800138007' },
-                { id: 8, studentId: '2024008', name: '郑十', class: '高一(2)班', gender: '男', phone: '13800138008' }
+                { id: 1, studentId: '2024001', name: '张三', class: '高一(1)�?, gender: '�?, phone: '13800138001' },
+                { id: 2, studentId: '2024002', name: '李四', class: '高一(1)�?, gender: '�?, phone: '13800138002' },
+                { id: 3, studentId: '2024003', name: '王五', class: '高一(2)�?, gender: '�?, phone: '13800138003' },
+                { id: 4, studentId: '2024004', name: '赵六', class: '高一(2)�?, gender: '�?, phone: '13800138004' },
+                { id: 5, studentId: '2024005', name: '孙七', class: '高一(1)�?, gender: '�?, phone: '13800138005' },
+                { id: 6, studentId: '2024006', name: '周八', class: '高一(3)�?, gender: '�?, phone: '13800138006' },
+                { id: 7, studentId: '2024007', name: '吴九', class: '高一(3)�?, gender: '�?, phone: '13800138007' },
+                { id: 8, studentId: '2024008', name: '郑十', class: '高一(2)�?, gender: '�?, phone: '13800138008' }
             ];
             
             // 示例课程数据
@@ -882,18 +1262,18 @@
             
             // 示例成绩数据
             const sampleGrades = [
-                { id: 1, studentId: '2024001', studentName: '张三', className: '高一(1)班', courseId: 'C001', courseName: '语文', score: 85 },
-                { id: 2, studentId: '2024001', studentName: '张三', className: '高一(1)班', courseId: 'C002', courseName: '数学', score: 92 },
-                { id: 3, studentId: '2024001', studentName: '张三', className: '高一(1)班', courseId: 'C003', courseName: '英语', score: 78 },
-                { id: 4, studentId: '2024002', studentName: '李四', className: '高一(1)班', courseId: 'C001', courseName: '语文', score: 76 },
-                { id: 5, studentId: '2024002', studentName: '李四', className: '高一(1)班', courseId: 'C002', courseName: '数学', score: 88 },
-                { id: 6, studentId: '2024002', studentName: '李四', className: '高一(1)班', courseId: 'C003', courseName: '英语', score: 95 },
-                { id: 7, studentId: '2024003', studentName: '王五', className: '高一(2)班', courseId: 'C001', courseName: '语文', score: 90 },
-                { id: 8, studentId: '2024003', studentName: '王五', className: '高一(2)班', courseId: 'C002', courseName: '数学', score: 85 },
-                { id: 9, studentId: '2024003', studentName: '王五', className: '高一(2)班', courseId: 'C003', courseName: '英语', score: 82 },
-                { id: 10, studentId: '2024004', studentName: '赵六', className: '高一(2)班', courseId: 'C001', courseName: '语文', score: 88 },
-                { id: 11, studentId: '2024004', studentName: '赵六', className: '高一(2)班', courseId: 'C002', courseName: '数学', score: 79 },
-                { id: 12, studentId: '2024004', studentName: '赵六', className: '高一(2)班', courseId: 'C003', courseName: '英语', score: 91 }
+                { id: 1, studentId: '2024001', studentName: '张三', className: '高一(1)�?, courseId: 'C001', courseName: '语文', score: 85 },
+                { id: 2, studentId: '2024001', studentName: '张三', className: '高一(1)�?, courseId: 'C002', courseName: '数学', score: 92 },
+                { id: 3, studentId: '2024001', studentName: '张三', className: '高一(1)�?, courseId: 'C003', courseName: '英语', score: 78 },
+                { id: 4, studentId: '2024002', studentName: '李四', className: '高一(1)�?, courseId: 'C001', courseName: '语文', score: 76 },
+                { id: 5, studentId: '2024002', studentName: '李四', className: '高一(1)�?, courseId: 'C002', courseName: '数学', score: 88 },
+                { id: 6, studentId: '2024002', studentName: '李四', className: '高一(1)�?, courseId: 'C003', courseName: '英语', score: 95 },
+                { id: 7, studentId: '2024003', studentName: '王五', className: '高一(2)�?, courseId: 'C001', courseName: '语文', score: 90 },
+                { id: 8, studentId: '2024003', studentName: '王五', className: '高一(2)�?, courseId: 'C002', courseName: '数学', score: 85 },
+                { id: 9, studentId: '2024003', studentName: '王五', className: '高一(2)�?, courseId: 'C003', courseName: '英语', score: 82 },
+                { id: 10, studentId: '2024004', studentName: '赵六', className: '高一(2)�?, courseId: 'C001', courseName: '语文', score: 88 },
+                { id: 11, studentId: '2024004', studentName: '赵六', className: '高一(2)�?, courseId: 'C002', courseName: '数学', score: 79 },
+                { id: 12, studentId: '2024004', studentName: '赵六', className: '高一(2)�?, courseId: 'C003', courseName: '英语', score: 91 }
             ];
             
             // 示例考勤数据
@@ -901,14 +1281,14 @@
             const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
             
             const sampleAttendance = [
-                { id: 1, date: today, studentId: '2024001', studentName: '张三', className: '高一(1)班', status: 'present' },
-                { id: 2, date: today, studentId: '2024002', studentName: '李四', className: '高一(1)班', status: 'present' },
-                { id: 3, date: today, studentId: '2024003', studentName: '王五', className: '高一(2)班', status: 'late' },
-                { id: 4, date: today, studentId: '2024004', studentName: '赵六', className: '高一(2)班', status: 'present' },
-                { id: 5, date: yesterday, studentId: '2024001', studentName: '张三', className: '高一(1)班', status: 'present' },
-                { id: 6, date: yesterday, studentId: '2024002', studentName: '李四', className: '高一(1)班', status: 'leave' },
-                { id: 7, date: yesterday, studentId: '2024003', studentName: '王五', className: '高一(2)班', status: 'present' },
-                { id: 8, date: yesterday, studentId: '2024004', studentName: '赵六', className: '高一(2)班', status: 'present' }
+                { id: 1, date: today, studentId: '2024001', studentName: '张三', className: '高一(1)�?, status: 'present' },
+                { id: 2, date: today, studentId: '2024002', studentName: '李四', className: '高一(1)�?, status: 'present' },
+                { id: 3, date: today, studentId: '2024003', studentName: '王五', className: '高一(2)�?, status: 'late' },
+                { id: 4, date: today, studentId: '2024004', studentName: '赵六', className: '高一(2)�?, status: 'present' },
+                { id: 5, date: yesterday, studentId: '2024001', studentName: '张三', className: '高一(1)�?, status: 'present' },
+                { id: 6, date: yesterday, studentId: '2024002', studentName: '李四', className: '高一(1)�?, status: 'leave' },
+                { id: 7, date: yesterday, studentId: '2024003', studentName: '王五', className: '高一(2)�?, status: 'present' },
+                { id: 8, date: yesterday, studentId: '2024004', studentName: '赵六', className: '高一(2)�?, status: 'present' }
             ];
             
             // 保存到localStorage
@@ -919,7 +1299,7 @@
             localStorage.setItem('users', JSON.stringify(App.users));
         }
         
-        // 从本地存储加载数据
+        // 从本地存储加载数�?
         function loadData() {
             App.students = JSON.parse(localStorage.getItem('students') || '[]');
             App.courses = JSON.parse(localStorage.getItem('courses') || '[]');
@@ -932,7 +1312,7 @@
             }
         }
         
-        // 保存数据到本地存储
+        // 保存数据到本地存�?
         function saveData() {
             localStorage.setItem('students', JSON.stringify(App.students));
             localStorage.setItem('courses', JSON.stringify(App.courses));
@@ -1013,24 +1393,22 @@
             
             const username = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value.trim();
-            const usernameError = document.getElementById('usernameError');
-            const passwordError = document.getElementById('passwordError');
             
-            // 表单校验
+            // 表单校验 - 登录时只验证非空
             let isValid = true;
             
             if (!username) {
-                usernameError.classList.remove('hidden');
+                showError('usernameError', '用户名不能为空');
                 isValid = false;
             } else {
-                usernameError.classList.add('hidden');
+                hideError('usernameError');
             }
             
             if (!password) {
-                passwordError.classList.remove('hidden');
+                showError('passwordError', '密码不能为空');
                 isValid = false;
             } else {
-                passwordError.classList.add('hidden');
+                hideError('passwordError');
             }
             
             if (!isValid) return;
@@ -1106,7 +1484,7 @@
             }
         }
         
-        // 检查页面元素是否存在
+        // 检查页面元素是否存�?
         function ensureElementsExist() {
             const requiredElements = [
                 'loginPage', 'app', 'username', 'password', 
@@ -1120,7 +1498,7 @@
             });
         }
         
-        // 显示主应用
+        // 显示主应�?
         function showApp() {
             document.getElementById('loginPage').classList.add('hidden');
             document.getElementById('app').classList.remove('hidden');
@@ -1141,7 +1519,7 @@
                 }
             }
             
-            // 初始化页面
+            // 初始化页�?
             initDashboard();
             initStudentsPage();
             initCoursesPage();
@@ -1152,7 +1530,7 @@
         
         // 切换页面
         function switchPage(pageName) {
-            // 隐藏所有页面
+            // 隐藏所有页�?
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.add('hidden');
             });
@@ -1160,7 +1538,7 @@
             // 显示目标页面
             document.getElementById(`${pageName}Page`).classList.remove('hidden');
             
-            // 更新侧边栏激活状态
+            // 更新侧边栏激活状�?
             document.querySelectorAll('.sidebar-item').forEach(item => {
                 item.classList.remove('active');
                 if (item.dataset.page === pageName) {
@@ -1168,13 +1546,13 @@
                 }
             });
             
-            // 关闭移动端菜单
+            // 关闭移动端菜�?
             document.getElementById('sidebar').classList.remove('open');
             
             // 更新当前页面
             App.currentPage = pageName;
             
-            // 根据页面执行初始化
+            // 根据页面执行初始�?
             switch(pageName) {
                 case 'dashboard':
                     initDashboard();
@@ -1212,7 +1590,7 @@
                 document.getElementById('averageGrade').textContent = '0';
             }
             
-            // 计算考勤率
+            // 计算考勤�?
             if (App.attendance.length > 0) {
                 const presentCount = App.attendance.filter(a => a.status === 'present').length;
                 const attendanceRate = Math.round((presentCount / App.attendance.length) * 100);
@@ -1221,11 +1599,11 @@
                 document.getElementById('attendanceRate').textContent = '0%';
             }
             
-            // 初始化图表
+            // 初始化图�?
             initCharts();
         }
         
-        // 初始化图表
+        // 初始化图�?
         function initCharts() {
             // 成绩分布图表
             const gradeDistributionCtx = document.getElementById('gradeDistributionChart').getContext('2d');
@@ -1247,7 +1625,7 @@
                 else gradeRanges['60以下']++;
             });
             
-            // 销毁已存在的图表
+            // 销毁已存在的图�?
             if (window.gradeDistributionChart) {
                 window.gradeDistributionChart.destroy();
             }
@@ -1295,10 +1673,10 @@
                 }
             });
             
-            // 各班级平均成绩图表
+            // 各班级平均成绩图�?
             const classAverageCtx = document.getElementById('classAverageChart').getContext('2d');
             
-            // 计算各班级平均成绩
+            // 计算各班级平均成�?
             const classScores = {};
             App.students.forEach(student => {
                 classScores[student.class] = { total: 0, count: 0 };
@@ -1317,7 +1695,7 @@
                 return data.count > 0 ? Math.round(data.total / data.count) : 0;
             });
             
-            // 销毁已存在的图表
+            // 销毁已存在的图�?
             if (window.classAverageChart) {
                 window.classAverageChart.destroy();
             }
@@ -1351,7 +1729,7 @@
             });
         }
         
-        // 初始化学生管理页面
+        // 初始化学生管理页�?
         function initStudentsPage() {
             // 更新班级筛选选项
             updateClassFilters();
@@ -1376,7 +1754,7 @@
                 const select = document.getElementById(filterId);
                 if (select) {
                     const currentValue = select.value;
-                    select.innerHTML = '<option value="">所有班级</option>';
+                    select.innerHTML = '<option value="">所有班�?/option>';
                     classes.forEach(className => {
                         const option = document.createElement('option');
                         option.value = className;
@@ -1472,7 +1850,7 @@
             updateSelectAllCheckbox();
         }
         
-        // 处理全选
+        // 处理全�?
         function handleSelectAllStudents(event) {
             const isChecked = event.target.checked;
             const checkboxes = document.querySelectorAll('.studentCheckbox');
@@ -1491,7 +1869,7 @@
             updateBatchActions();
         }
         
-        // 更新全选复选框状态
+        // 更新全选复选框状�?
         function updateSelectAllCheckbox() {
             const selectAll = document.getElementById('selectAllStudents');
             const checkboxes = document.querySelectorAll('.studentCheckbox');
@@ -1538,24 +1916,24 @@
                                 <label class="block text-sm font-medium text-gray-700 mb-2">学号 *</label>
                                 <input type="text" id="newStudentId" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                       placeholder="请输入学号">
-                                <p id="newStudentIdError" class="text-red-500 text-sm mt-1 hidden">请输入学号</p>
+                                       placeholder="请输入学�?>
+                                <p id="newStudentIdError" class="text-red-500 text-sm mt-1 hidden">请输入学�?/p>
                             </div>
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">姓名 *</label>
                                 <input type="text" id="newStudentName" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                       placeholder="请输入姓名">
-                                <p id="newStudentNameError" class="text-red-500 text-sm mt-1 hidden">请输入姓名</p>
+                                       placeholder="请输入姓�?>
+                                <p id="newStudentNameError" class="text-red-500 text-sm mt-1 hidden">请输入姓�?/p>
                             </div>
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">班级 *</label>
                                 <input type="text" id="newStudentClass" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                       placeholder="请输入班级">
-                                <p id="newStudentClassError" class="text-red-500 text-sm mt-1 hidden">请输入班级</p>
+                                       placeholder="请输入班�?>
+                                <p id="newStudentClassError" class="text-red-500 text-sm mt-1 hidden">请输入班�?/p>
                             </div>
                             
                             <div>
@@ -1563,8 +1941,8 @@
                                 <select id="newStudentGender" required
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
                                     <option value="">请选择</option>
-                                    <option value="男">男</option>
-                                    <option value="女">女</option>
+                                    <option value="�?>�?/option>
+                                    <option value="�?>�?/option>
                                 </select>
                                 <p id="newStudentGenderError" class="text-red-500 text-sm mt-1 hidden">请选择性别</p>
                             </div>
@@ -1573,7 +1951,8 @@
                                 <label class="block text-sm font-medium text-gray-700 mb-2">联系电话</label>
                                 <input type="tel" id="newStudentPhone"
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                       placeholder="请输入联系电话">
+                                       placeholder="请输入联系电�?>
+                                <p id="newStudentPhoneError" class="text-red-500 text-sm mt-1 hidden"></p>
                             </div>
                         </div>
                         
@@ -1602,61 +1981,70 @@
         function handleAddStudent(event) {
             event.preventDefault();
             
-            const studentId = document.getElementById('newStudentId').value.trim();
-            const name = document.getElementById('newStudentName').value.trim();
-            const class_ = document.getElementById('newStudentClass').value.trim();
+            const studentId = document.getElementById('newStudentId').value;
+            const name = document.getElementById('newStudentName').value;
+            const class_ = document.getElementById('newStudentClass').value;
             const gender = document.getElementById('newStudentGender').value;
-            const phone = document.getElementById('newStudentPhone').value.trim();
+            const phone = document.getElementById('newStudentPhone').value;
             
             // 表单校验
             let isValid = true;
             
-            if (!studentId) {
-                document.getElementById('newStudentIdError').classList.remove('hidden');
+            // 验证学号
+            const studentIdResult = validateStudentId(studentId, { checkExists: true });
+            if (!studentIdResult.valid) {
+                showError('newStudentIdError', studentIdResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newStudentIdError').classList.add('hidden');
+                hideError('newStudentIdError');
             }
             
-            if (!name) {
-                document.getElementById('newStudentNameError').classList.remove('hidden');
+            // 验证姓名
+            const nameResult = validateName(name);
+            if (!nameResult.valid) {
+                showError('newStudentNameError', nameResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newStudentNameError').classList.add('hidden');
+                hideError('newStudentNameError');
             }
             
-            if (!class_) {
-                document.getElementById('newStudentClassError').classList.remove('hidden');
+            // 验证班级
+            const classResult = validateClassName(class_);
+            if (!classResult.valid) {
+                showError('newStudentClassError', classResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newStudentClassError').classList.add('hidden');
+                hideError('newStudentClassError');
             }
             
+            // 验证性别
             if (!gender) {
-                document.getElementById('newStudentGenderError').classList.remove('hidden');
+                showError('newStudentGenderError', '请选择性别');
                 isValid = false;
             } else {
-                document.getElementById('newStudentGenderError').classList.add('hidden');
+                hideError('newStudentGenderError');
+            }
+            
+            // 验证手机号（可选）
+            const phoneResult = validatePhone(phone);
+            if (!phoneResult.valid) {
+                showError('newStudentPhoneError', phoneResult.message);
+                isValid = false;
+            } else {
+                hideError('newStudentPhoneError');
             }
             
             if (!isValid) return;
             
-            // 检查学号是否已存在
-            const existingStudent = App.students.find(s => s.studentId === studentId);
-            if (existingStudent) {
-                showToast('学号已存在', 'error');
-                return;
-            }
-            
-            // 创建新学生
+            // 创建新学�?
             const newId = App.students.length > 0 ? Math.max(...App.students.map(s => s.id)) + 1 : 1;
             const newStudent = {
                 id: newId,
-                studentId: studentId,
-                name: name,
-                class: class_,
+                studentId: studentId.trim(),
+                name: name.trim(),
+                class: class_.trim(),
                 gender: gender,
-                phone: phone
+                phone: phone ? phone.trim() : ''
             };
             
             App.students.push(newStudent);
@@ -1691,7 +2079,7 @@
                                 <input type="text" id="editStudentStudentId" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        value="${student.studentId}">
-                                <p id="editStudentStudentIdError" class="text-red-500 text-sm mt-1 hidden">请输入学号</p>
+                                <p id="editStudentStudentIdError" class="text-red-500 text-sm mt-1 hidden">请输入学�?/p>
                             </div>
                             
                             <div>
@@ -1699,7 +2087,7 @@
                                 <input type="text" id="editStudentName" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        value="${student.name}">
-                                <p id="editStudentNameError" class="text-red-500 text-sm mt-1 hidden">请输入姓名</p>
+                                <p id="editStudentNameError" class="text-red-500 text-sm mt-1 hidden">请输入姓�?/p>
                             </div>
                             
                             <div>
@@ -1707,7 +2095,7 @@
                                 <input type="text" id="editStudentClass" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        value="${student.class}">
-                                <p id="editStudentClassError" class="text-red-500 text-sm mt-1 hidden">请输入班级</p>
+                                <p id="editStudentClassError" class="text-red-500 text-sm mt-1 hidden">请输入班�?/p>
                             </div>
                             
                             <div>
@@ -1715,8 +2103,8 @@
                                 <select id="editStudentGender" required
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
                                     <option value="">请选择</option>
-                                    <option value="男" ${student.gender === '男' ? 'selected' : ''}>男</option>
-                                    <option value="女" ${student.gender === '女' ? 'selected' : ''}>女</option>
+                                    <option value="�? ${student.gender === '�? ? 'selected' : ''}>�?/option>
+                                    <option value="�? ${student.gender === '�? ? 'selected' : ''}>�?/option>
                                 </select>
                                 <p id="editStudentGenderError" class="text-red-500 text-sm mt-1 hidden">请选择性别</p>
                             </div>
@@ -1726,6 +2114,7 @@
                                 <input type="tel" id="editStudentPhone"
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        value="${student.phone || ''}">
+                                <p id="editStudentPhoneError" class="text-red-500 text-sm mt-1 hidden"></p>
                             </div>
                         </div>
                         
@@ -1755,62 +2144,71 @@
             event.preventDefault();
             
             const id = parseInt(document.getElementById('editStudentId').value);
-            const studentId = document.getElementById('editStudentStudentId').value.trim();
-            const name = document.getElementById('editStudentName').value.trim();
-            const class_ = document.getElementById('editStudentClass').value.trim();
+            const studentId = document.getElementById('editStudentStudentId').value;
+            const name = document.getElementById('editStudentName').value;
+            const class_ = document.getElementById('editStudentClass').value;
             const gender = document.getElementById('editStudentGender').value;
-            const phone = document.getElementById('editStudentPhone').value.trim();
+            const phone = document.getElementById('editStudentPhone').value;
             
             // 表单校验
             let isValid = true;
             
-            if (!studentId) {
-                document.getElementById('editStudentStudentIdError').classList.remove('hidden');
+            // 验证学号
+            const studentIdResult = validateStudentId(studentId, { checkExists: true, excludeId: id });
+            if (!studentIdResult.valid) {
+                showError('editStudentStudentIdError', studentIdResult.message);
                 isValid = false;
             } else {
-                document.getElementById('editStudentStudentIdError').classList.add('hidden');
+                hideError('editStudentStudentIdError');
             }
             
-            if (!name) {
-                document.getElementById('editStudentNameError').classList.remove('hidden');
+            // 验证姓名
+            const nameResult = validateName(name);
+            if (!nameResult.valid) {
+                showError('editStudentNameError', nameResult.message);
                 isValid = false;
             } else {
-                document.getElementById('editStudentNameError').classList.add('hidden');
+                hideError('editStudentNameError');
             }
             
-            if (!class_) {
-                document.getElementById('editStudentClassError').classList.remove('hidden');
+            // 验证班级
+            const classResult = validateClassName(class_);
+            if (!classResult.valid) {
+                showError('editStudentClassError', classResult.message);
                 isValid = false;
             } else {
-                document.getElementById('editStudentClassError').classList.add('hidden');
+                hideError('editStudentClassError');
             }
             
+            // 验证性别
             if (!gender) {
-                document.getElementById('editStudentGenderError').classList.remove('hidden');
+                showError('editStudentGenderError', '请选择性别');
                 isValid = false;
             } else {
-                document.getElementById('editStudentGenderError').classList.add('hidden');
+                hideError('editStudentGenderError');
+            }
+            
+            // 验证手机号（可选）
+            const phoneResult = validatePhone(phone);
+            if (!phoneResult.valid) {
+                showError('editStudentPhoneError', phoneResult.message);
+                isValid = false;
+            } else {
+                hideError('editStudentPhoneError');
             }
             
             if (!isValid) return;
-            
-            // 检查学号是否已存在（排除当前学生）
-            const existingStudent = App.students.find(s => s.studentId === studentId && s.id !== id);
-            if (existingStudent) {
-                showToast('学号已存在', 'error');
-                return;
-            }
             
             // 更新学生信息
             const studentIndex = App.students.findIndex(s => s.id === id);
             if (studentIndex !== -1) {
                 App.students[studentIndex] = {
                     ...App.students[studentIndex],
-                    studentId: studentId,
-                    name: name,
-                    class: class_,
+                    studentId: studentId.trim(),
+                    name: name.trim(),
+                    class: class_.trim(),
                     gender: gender,
-                    phone: phone
+                    phone: phone ? phone.trim() : ''
                 };
                 
                 saveData();
@@ -1821,7 +2219,7 @@
             }
         }
         
-        // 显示删除学生确认对话框
+        // 显示删除学生确认对话�?
         function showDeleteStudentConfirm(studentId) {
             const student = App.students.find(s => s.id === studentId);
             if (!student) return;
@@ -1836,8 +2234,8 @@
                     </div>
                     
                     <div class="mb-6">
-                        <p class="text-gray-700">确定要删除学生 <span class="font-bold text-red-600">${student.name}</span> 吗？</p>
-                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销，将同时删除该学生的所有成绩和考勤记录。</p>
+                        <p class="text-gray-700">确定要删除学�?<span class="font-bold text-red-600">${student.name}</span> 吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销，将同时删除该学生的所有成绩和考勤记录�?/p>
                     </div>
                     
                     <div class="flex justify-end space-x-3">
@@ -1874,7 +2272,7 @@
                 App.attendance = App.attendance.filter(a => a.studentId !== student.studentId);
             }
             
-            // 从选中列表中移除
+            // 从选中列表中移�?
             App.selectedStudents.delete(studentId);
             
             saveData();
@@ -1898,8 +2296,8 @@
                     </div>
                     
                     <div class="mb-6">
-                        <p class="text-gray-700">确定要删除选中的 <span class="font-bold text-red-600">${App.selectedStudents.size}</span> 个学生吗？</p>
-                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销，将同时删除这些学生的所有成绩和考勤记录。</p>
+                        <p class="text-gray-700">确定要删除选中�?<span class="font-bold text-red-600">${App.selectedStudents.size}</span> 个学生吗�?/p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销，将同时删除这些学生的所有成绩和考勤记录�?/p>
                     </div>
                     
                     <div class="flex justify-end space-x-3">
@@ -1948,7 +2346,7 @@
             updateClassFilters();
         }
         
-        // 初始化课程管理页面
+        // 初始化课程管理页�?
         function initCoursesPage() {
             renderCoursesTable();
             
@@ -2025,32 +2423,32 @@
                                 <label class="block text-sm font-medium text-gray-700 mb-2">课程编号 *</label>
                                 <input type="text" id="newCourseId" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                       placeholder="请输入课程编号">
-                                <p id="newCourseIdError" class="text-red-500 text-sm mt-1 hidden">请输入课程编号</p>
+                                       placeholder="请输入课程编�?>
+                                <p id="newCourseIdError" class="text-red-500 text-sm mt-1 hidden">请输入课程编�?/p>
                             </div>
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">课程名称 *</label>
                                 <input type="text" id="newCourseName" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                       placeholder="请输入课程名称">
-                                <p id="newCourseNameError" class="text-red-500 text-sm mt-1 hidden">请输入课程名称</p>
+                                       placeholder="请输入课程名�?>
+                                <p id="newCourseNameError" class="text-red-500 text-sm mt-1 hidden">请输入课程名�?/p>
                             </div>
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">授课教师 *</label>
                                 <input type="text" id="newCourseTeacher" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                       placeholder="请输入授课教师">
-                                <p id="newCourseTeacherError" class="text-red-500 text-sm mt-1 hidden">请输入授课教师</p>
+                                       placeholder="请输入授课教�?>
+                                <p id="newCourseTeacherError" class="text-red-500 text-sm mt-1 hidden">请输入授课教�?/p>
                             </div>
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">学分 *</label>
                                 <input type="number" id="newCourseCredits" required min="1" max="10"
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                       placeholder="请输入学分">
-                                <p id="newCourseCreditsError" class="text-red-500 text-sm mt-1 hidden">请输入学分</p>
+                                       placeholder="请输入学�?>
+                                <p id="newCourseCreditsError" class="text-red-500 text-sm mt-1 hidden">请输入学�?/p>
                             </div>
                         </div>
                         
@@ -2079,59 +2477,60 @@
         function handleAddCourse(event) {
             event.preventDefault();
             
-            const courseId = document.getElementById('newCourseId').value.trim();
-            const name = document.getElementById('newCourseName').value.trim();
-            const teacher = document.getElementById('newCourseTeacher').value.trim();
-            const credits = parseInt(document.getElementById('newCourseCredits').value);
+            const courseId = document.getElementById('newCourseId').value;
+            const name = document.getElementById('newCourseName').value;
+            const teacher = document.getElementById('newCourseTeacher').value;
+            const credits = document.getElementById('newCourseCredits').value;
             
             // 表单校验
             let isValid = true;
             
-            if (!courseId) {
-                document.getElementById('newCourseIdError').classList.remove('hidden');
+            // 验证课程编号
+            const courseIdResult = validateCourseId(courseId, { checkExists: true });
+            if (!courseIdResult.valid) {
+                showError('newCourseIdError', courseIdResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newCourseIdError').classList.add('hidden');
+                hideError('newCourseIdError');
             }
             
-            if (!name) {
-                document.getElementById('newCourseNameError').classList.remove('hidden');
+            // 验证课程名称
+            const nameResult = validateName(name);
+            if (!nameResult.valid) {
+                showError('newCourseNameError', nameResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newCourseNameError').classList.add('hidden');
+                hideError('newCourseNameError');
             }
             
-            if (!teacher) {
-                document.getElementById('newCourseTeacherError').classList.remove('hidden');
+            // 验证授课教师
+            const teacherResult = validateName(teacher);
+            if (!teacherResult.valid) {
+                showError('newCourseTeacherError', teacherResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newCourseTeacherError').classList.add('hidden');
+                hideError('newCourseTeacherError');
             }
             
-            if (!credits || credits < 1 || credits > 10) {
-                document.getElementById('newCourseCreditsError').classList.remove('hidden');
+            // 验证学分
+            const creditsResult = validateCredits(credits);
+            if (!creditsResult.valid) {
+                showError('newCourseCreditsError', creditsResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newCourseCreditsError').classList.add('hidden');
+                hideError('newCourseCreditsError');
             }
             
             if (!isValid) return;
             
-            // 检查课程编号是否已存在
-            const existingCourse = App.courses.find(c => c.courseId === courseId);
-            if (existingCourse) {
-                showToast('课程编号已存在', 'error');
-                return;
-            }
-            
-            // 创建新课程
+            // 创建新课�?
             const newId = App.courses.length > 0 ? Math.max(...App.courses.map(c => c.id)) + 1 : 1;
             const newCourse = {
                 id: newId,
-                courseId: courseId,
-                name: name,
-                teacher: teacher,
-                credits: credits
+                courseId: courseId.trim(),
+                name: name.trim(),
+                teacher: teacher.trim(),
+                credits: parseInt(credits)
             };
             
             App.courses.push(newCourse);
@@ -2165,7 +2564,7 @@
                                 <input type="text" id="editCourseCourseId" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        value="${course.courseId}">
-                                <p id="editCourseCourseIdError" class="text-red-500 text-sm mt-1 hidden">请输入课程编号</p>
+                                <p id="editCourseCourseIdError" class="text-red-500 text-sm mt-1 hidden">请输入课程编�?/p>
                             </div>
                             
                             <div>
@@ -2173,7 +2572,7 @@
                                 <input type="text" id="editCourseName" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        value="${course.name}">
-                                <p id="editCourseNameError" class="text-red-500 text-sm mt-1 hidden">请输入课程名称</p>
+                                <p id="editCourseNameError" class="text-red-500 text-sm mt-1 hidden">请输入课程名�?/p>
                             </div>
                             
                             <div>
@@ -2181,7 +2580,7 @@
                                 <input type="text" id="editCourseTeacher" required
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        value="${course.teacher}">
-                                <p id="editCourseTeacherError" class="text-red-500 text-sm mt-1 hidden">请输入授课教师</p>
+                                <p id="editCourseTeacherError" class="text-red-500 text-sm mt-1 hidden">请输入授课教�?/p>
                             </div>
                             
                             <div>
@@ -2189,7 +2588,7 @@
                                 <input type="number" id="editCourseCredits" required min="1" max="10"
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        value="${course.credits}">
-                                <p id="editCourseCreditsError" class="text-red-500 text-sm mt-1 hidden">请输入学分</p>
+                                <p id="editCourseCreditsError" class="text-red-500 text-sm mt-1 hidden">请输入学�?/p>
                             </div>
                         </div>
                         
@@ -2219,60 +2618,61 @@
             event.preventDefault();
             
             const id = parseInt(document.getElementById('editCourseId').value);
-            const courseId = document.getElementById('editCourseCourseId').value.trim();
-            const name = document.getElementById('editCourseName').value.trim();
-            const teacher = document.getElementById('editCourseTeacher').value.trim();
-            const credits = parseInt(document.getElementById('editCourseCredits').value);
+            const courseId = document.getElementById('editCourseCourseId').value;
+            const name = document.getElementById('editCourseName').value;
+            const teacher = document.getElementById('editCourseTeacher').value;
+            const credits = document.getElementById('editCourseCredits').value;
             
             // 表单校验
             let isValid = true;
             
-            if (!courseId) {
-                document.getElementById('editCourseCourseIdError').classList.remove('hidden');
+            // 验证课程编号
+            const courseIdResult = validateCourseId(courseId, { checkExists: true, excludeId: id });
+            if (!courseIdResult.valid) {
+                showError('editCourseCourseIdError', courseIdResult.message);
                 isValid = false;
             } else {
-                document.getElementById('editCourseCourseIdError').classList.add('hidden');
+                hideError('editCourseCourseIdError');
             }
             
-            if (!name) {
-                document.getElementById('editCourseNameError').classList.remove('hidden');
+            // 验证课程名称
+            const nameResult = validateName(name);
+            if (!nameResult.valid) {
+                showError('editCourseNameError', nameResult.message);
                 isValid = false;
             } else {
-                document.getElementById('editCourseNameError').classList.add('hidden');
+                hideError('editCourseNameError');
             }
             
-            if (!teacher) {
-                document.getElementById('editCourseTeacherError').classList.remove('hidden');
+            // 验证授课教师
+            const teacherResult = validateName(teacher);
+            if (!teacherResult.valid) {
+                showError('editCourseTeacherError', teacherResult.message);
                 isValid = false;
             } else {
-                document.getElementById('editCourseTeacherError').classList.add('hidden');
+                hideError('editCourseTeacherError');
             }
             
-            if (!credits || credits < 1 || credits > 10) {
-                document.getElementById('editCourseCreditsError').classList.remove('hidden');
+            // 验证学分
+            const creditsResult = validateCredits(credits);
+            if (!creditsResult.valid) {
+                showError('editCourseCreditsError', creditsResult.message);
                 isValid = false;
             } else {
-                document.getElementById('editCourseCreditsError').classList.add('hidden');
+                hideError('editCourseCreditsError');
             }
             
             if (!isValid) return;
-            
-            // 检查课程编号是否已存在（排除当前课程）
-            const existingCourse = App.courses.find(c => c.courseId === courseId && c.id !== id);
-            if (existingCourse) {
-                showToast('课程编号已存在', 'error');
-                return;
-            }
             
             // 更新课程信息
             const courseIndex = App.courses.findIndex(c => c.id === id);
             if (courseIndex !== -1) {
                 App.courses[courseIndex] = {
                     ...App.courses[courseIndex],
-                    courseId: courseId,
-                    name: name,
-                    teacher: teacher,
-                    credits: credits
+                    courseId: courseId.trim(),
+                    name: name.trim(),
+                    teacher: teacher.trim(),
+                    credits: parseInt(credits)
                 };
                 
                 saveData();
@@ -2282,7 +2682,7 @@
             }
         }
         
-        // 显示删除课程确认对话框
+        // 显示删除课程确认对话�?
         function showDeleteCourseConfirm(courseId) {
             const course = App.courses.find(c => c.id === courseId);
             if (!course) return;
@@ -2297,8 +2697,8 @@
                     </div>
                     
                     <div class="mb-6">
-                        <p class="text-gray-700">确定要删除课程 <span class="font-bold text-red-600">${course.name}</span> 吗？</p>
-                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销，将同时删除该课程的所有成绩记录。</p>
+                        <p class="text-gray-700">确定要删除课�?<span class="font-bold text-red-600">${course.name}</span> 吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销，将同时删除该课程的所有成绩记录�?/p>
                     </div>
                     
                     <div class="flex justify-end space-x-3">
@@ -2327,7 +2727,7 @@
             const course = App.courses.find(c => c.id === courseId);
             
             if (course) {
-                // 删除相关的成绩记录
+                // 删除相关的成绩记�?
                 App.grades = App.grades.filter(g => g.courseId !== course.courseId);
             }
             
@@ -2340,7 +2740,7 @@
             renderCoursesTable();
         }
         
-        // 初始化成绩管理页面
+        // 初始化成绩管理页�?
         function initGradesPage() {
             updateGradeFilters();
             renderGradesTable();
@@ -2356,7 +2756,7 @@
             const courseSelect = document.getElementById('gradeCourseFilter');
             if (courseSelect) {
                 const currentValue = courseSelect.value;
-                courseSelect.innerHTML = '<option value="">所有课程</option>';
+                courseSelect.innerHTML = '<option value="">所有课�?/option>';
                 App.courses.forEach(course => {
                     const option = document.createElement('option');
                     option.value = course.courseId;
@@ -2383,7 +2783,7 @@
                 return matchesClass && matchesCourse;
             });
             
-            // 按成绩降序排序
+            // 按成绩降序排�?
             filteredGrades.sort((a, b) => b.score - a.score);
             
             if (filteredGrades.length === 0) {
@@ -2418,7 +2818,7 @@
                             index === 2 ? 'bg-orange-100 text-orange-800' :
                             'bg-gray-100 text-gray-700'
                         }">
-                            第${index + 1}名
+                            �?{index + 1}�?
                         </span>
                     </td>
                     <td class="px-4 py-3 text-sm text-gray-700">${grade.studentId}</td>
@@ -2503,8 +2903,8 @@
                                 <label class="block text-sm font-medium text-gray-700 mb-2">成绩 *</label>
                                 <input type="number" id="newGradeScore" required min="0" max="100"
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
-                                       placeholder="请输入成绩 (0-100)">
-                                <p id="newGradeScoreError" class="text-red-500 text-sm mt-1 hidden">请输入有效成绩 (0-100)</p>
+                                       placeholder="请输入成�?(0-100)">
+                                <p id="newGradeScoreError" class="text-red-500 text-sm mt-1 hidden">请输入有效成�?(0-100)</p>
                             </div>
                         </div>
                         
@@ -2525,8 +2925,16 @@
             showModal(content);
             
             // 绑定表单提交事件
-            document.getElementById('addGradeForm').addEventListener('submit', handleAddGrade);
-            document.getElementById('cancelAddGradeBtn').addEventListener('click', closeModal);
+            const addGradeForm = document.getElementById('addGradeForm');
+            const cancelAddGradeBtn = document.getElementById('cancelAddGradeBtn');
+            
+            if (addGradeForm) {
+                addGradeForm.addEventListener('submit', handleAddGrade);
+            }
+            
+            if (cancelAddGradeBtn) {
+                cancelAddGradeBtn.addEventListener('click', closeModal);
+            }
         }
         
         // 处理添加成绩
@@ -2535,39 +2943,41 @@
             
             const studentValue = document.getElementById('newGradeStudent').value;
             const courseValue = document.getElementById('newGradeCourse').value;
-            const score = parseInt(document.getElementById('newGradeScore').value);
+            const score = document.getElementById('newGradeScore').value;
             
             // 表单校验
             let isValid = true;
             
             if (!studentValue) {
-                document.getElementById('newGradeStudentError').classList.remove('hidden');
+                showError('newGradeStudentError', '请选择学生');
                 isValid = false;
             } else {
-                document.getElementById('newGradeStudentError').classList.add('hidden');
+                hideError('newGradeStudentError');
             }
             
             if (!courseValue) {
-                document.getElementById('newGradeCourseError').classList.remove('hidden');
+                showError('newGradeCourseError', '请选择课程');
                 isValid = false;
             } else {
-                document.getElementById('newGradeCourseError').classList.add('hidden');
+                hideError('newGradeCourseError');
             }
             
-            if (isNaN(score) || score < 0 || score > 100) {
-                document.getElementById('newGradeScoreError').classList.remove('hidden');
+            // 验证成绩
+            const scoreResult = validateScore(score);
+            if (!scoreResult.valid) {
+                showError('newGradeScoreError', scoreResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newGradeScoreError').classList.add('hidden');
+                hideError('newGradeScoreError');
             }
             
             if (!isValid) return;
             
-            // 解析学生和课程信息
+            // 解析学生和课程信�?
             const [studentId, studentStudentId, studentName, studentClass] = studentValue.split('|');
             const [courseId, courseCourseId, courseName] = courseValue.split('|');
             
-            // 检查该学生该课程是否已有成绩
+            // 检查该学生该课程是否已有成�?
             const existingGrade = App.grades.find(g => 
                 g.studentId === studentStudentId && g.courseId === courseCourseId
             );
@@ -2577,7 +2987,7 @@
                 return;
             }
             
-            // 创建新成绩
+            // 创建新成�?
             const newId = App.grades.length > 0 ? Math.max(...App.grades.map(g => g.id)) + 1 : 1;
             const newGrade = {
                 id: newId,
@@ -2586,7 +2996,7 @@
                 className: studentClass,
                 courseId: courseCourseId,
                 courseName: courseName,
-                score: score
+                score: parseFloat(score)
             };
             
             App.grades.push(newGrade);
@@ -2634,7 +3044,7 @@
                                 <input type="number" id="editGradeScore" required min="0" max="100"
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        value="${grade.score}">
-                                <p id="editGradeScoreError" class="text-red-500 text-sm mt-1 hidden">请输入有效成绩 (0-100)</p>
+                                <p id="editGradeScoreError" class="text-red-500 text-sm mt-1 hidden">请输入有效成�?(0-100)</p>
                             </div>
                         </div>
                         
@@ -2655,8 +3065,16 @@
             showModal(content);
             
             // 绑定表单提交事件
-            document.getElementById('editGradeForm').addEventListener('submit', handleEditGrade);
-            document.getElementById('cancelEditGradeBtn').addEventListener('click', closeModal);
+            const editGradeForm = document.getElementById('editGradeForm');
+            const cancelEditGradeBtn = document.getElementById('cancelEditGradeBtn');
+            
+            if (editGradeForm) {
+                editGradeForm.addEventListener('submit', handleEditGrade);
+            }
+            
+            if (cancelEditGradeBtn) {
+                cancelEditGradeBtn.addEventListener('click', closeModal);
+            }
         }
         
         // 处理编辑成绩
@@ -2664,18 +3082,21 @@
             event.preventDefault();
             
             const id = parseInt(document.getElementById('editGradeId').value);
-            const score = parseInt(document.getElementById('editGradeScore').value);
+            const score = document.getElementById('editGradeScore').value;
             
             // 表单校验
-            if (isNaN(score) || score < 0 || score > 100) {
-                document.getElementById('editGradeScoreError').classList.remove('hidden');
+            const scoreResult = validateScore(score);
+            if (!scoreResult.valid) {
+                showError('editGradeScoreError', scoreResult.message);
                 return;
             }
+            
+            hideError('editGradeScoreError');
             
             // 更新成绩
             const gradeIndex = App.grades.findIndex(g => g.id === id);
             if (gradeIndex !== -1) {
-                App.grades[gradeIndex].score = score;
+                App.grades[gradeIndex].score = parseFloat(score);
                 saveData();
                 closeModal();
                 showToast('成绩更新成功', 'success');
@@ -2683,7 +3104,7 @@
             }
         }
         
-        // 显示删除成绩确认对话框
+        // 显示删除成绩确认对话�?
         function showDeleteGradeConfirm(gradeId) {
             const grade = App.grades.find(g => g.id === gradeId);
             if (!grade) return;
@@ -2698,8 +3119,8 @@
                     </div>
                     
                     <div class="mb-6">
-                        <p class="text-gray-700">确定要删除 <span class="font-bold">${grade.studentName}</span> 的 <span class="font-bold">${grade.courseName}</span> 成绩吗？</p>
-                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销。</p>
+                        <p class="text-gray-700">确定要删�?<span class="font-bold">${grade.studentName}</span> �?<span class="font-bold">${grade.courseName}</span> 成绩吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销�?/p>
                     </div>
                     
                     <div class="flex justify-end space-x-3">
@@ -2718,8 +3139,16 @@
             showModal(content);
             
             // 绑定按钮事件
-            document.getElementById('cancelDeleteGradeBtn').addEventListener('click', closeModal);
-            document.getElementById('confirmDeleteGradeBtn').addEventListener('click', handleDeleteGrade);
+            const cancelDeleteGradeBtn = document.getElementById('cancelDeleteGradeBtn');
+            const confirmDeleteGradeBtn = document.getElementById('confirmDeleteGradeBtn');
+            
+            if (cancelDeleteGradeBtn) {
+                cancelDeleteGradeBtn.addEventListener('click', closeModal);
+            }
+            
+            if (confirmDeleteGradeBtn) {
+                confirmDeleteGradeBtn.addEventListener('click', handleDeleteGrade);
+            }
         }
         
         // 处理删除成绩
@@ -2737,7 +3166,7 @@
         
         // 初始化考勤管理页面
         function initAttendancePage() {
-            // 设置默认日期为今天
+            // 设置默认日期为今�?
             const today = new Date().toISOString().split('T')[0];
             document.getElementById('attendanceDate').value = today;
             
@@ -2869,16 +3298,16 @@
                             </div>
                             
                             <div class="md:col-span-2">
-                                <label class="block text-sm font-medium text-gray-700 mb-2">考勤状态 *</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">考勤状�?*</label>
                                 <select id="newAttendanceStatus" required
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
-                                    <option value="">请选择状态</option>
+                                    <option value="">请选择状�?/option>
                                     <option value="present">出勤</option>
                                     <option value="leave">请假</option>
                                     <option value="late">迟到</option>
                                     <option value="absent">缺勤</option>
                                 </select>
-                                <p id="newAttendanceStatusError" class="text-red-500 text-sm mt-1 hidden">请选择考勤状态</p>
+                                <p id="newAttendanceStatusError" class="text-red-500 text-sm mt-1 hidden">请选择考勤状�?/p>
                             </div>
                         </div>
                         
@@ -2915,24 +3344,24 @@
             let isValid = true;
             
             if (!studentValue) {
-                document.getElementById('newAttendanceStudentError').classList.remove('hidden');
+                showError('newAttendanceStudentError', '请选择学生');
                 isValid = false;
             } else {
-                document.getElementById('newAttendanceStudentError').classList.add('hidden');
+                hideError('newAttendanceStudentError');
             }
             
             if (!date) {
-                document.getElementById('newAttendanceDateError').classList.remove('hidden');
+                showError('newAttendanceDateError', '请选择日期');
                 isValid = false;
             } else {
-                document.getElementById('newAttendanceDateError').classList.add('hidden');
+                hideError('newAttendanceDateError');
             }
             
             if (!status) {
-                document.getElementById('newAttendanceStatusError').classList.remove('hidden');
+                showError('newAttendanceStatusError', '请选择考勤状�?);
                 isValid = false;
             } else {
-                document.getElementById('newAttendanceStatusError').classList.add('hidden');
+                hideError('newAttendanceStatusError');
             }
             
             if (!isValid) return;
@@ -3003,16 +3432,16 @@
                             </div>
                             
                             <div class="md:col-span-2">
-                                <label class="block text-sm font-medium text-gray-700 mb-2">考勤状态 *</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">考勤状�?*</label>
                                 <select id="editAttendanceStatus" required
                                         class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
-                                    <option value="">请选择状态</option>
+                                    <option value="">请选择状�?/option>
                                     <option value="present" ${attendance.status === 'present' ? 'selected' : ''}>出勤</option>
                                     <option value="leave" ${attendance.status === 'leave' ? 'selected' : ''}>请假</option>
                                     <option value="late" ${attendance.status === 'late' ? 'selected' : ''}>迟到</option>
                                     <option value="absent" ${attendance.status === 'absent' ? 'selected' : ''}>缺勤</option>
                                 </select>
-                                <p id="editAttendanceStatusError" class="text-red-500 text-sm mt-1 hidden">请选择考勤状态</p>
+                                <p id="editAttendanceStatusError" class="text-red-500 text-sm mt-1 hidden">请选择考勤状�?/p>
                             </div>
                         </div>
                         
@@ -3049,17 +3478,17 @@
             let isValid = true;
             
             if (!date) {
-                document.getElementById('editAttendanceDateError').classList.remove('hidden');
+                showError('editAttendanceDateError', '请选择日期');
                 isValid = false;
             } else {
-                document.getElementById('editAttendanceDateError').classList.add('hidden');
+                hideError('editAttendanceDateError');
             }
             
             if (!status) {
-                document.getElementById('editAttendanceStatusError').classList.remove('hidden');
+                showError('editAttendanceStatusError', '请选择考勤状�?);
                 isValid = false;
             } else {
-                document.getElementById('editAttendanceStatusError').classList.add('hidden');
+                hideError('editAttendanceStatusError');
             }
             
             if (!isValid) return;
@@ -3076,7 +3505,7 @@
             }
         }
         
-        // 显示删除考勤确认对话框
+        // 显示删除考勤确认对话�?
         function showDeleteAttendanceConfirm(attendanceId) {
             const attendance = App.attendance.find(a => a.id === attendanceId);
             if (!attendance) return;
@@ -3091,8 +3520,8 @@
                     </div>
                     
                     <div class="mb-6">
-                        <p class="text-gray-700">确定要删除 <span class="font-bold">${attendance.studentName}</span> 在 <span class="font-bold">${attendance.date}</span> 的考勤记录吗？</p>
-                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销。</p>
+                        <p class="text-gray-700">确定要删�?<span class="font-bold">${attendance.studentName}</span> �?<span class="font-bold">${attendance.date}</span> 的考勤记录吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销�?/p>
                     </div>
                     
                     <div class="flex justify-end space-x-3">
@@ -3133,16 +3562,8 @@
             renderUsersTable();
             
             // 绑定事件
-            const userSearch = document.getElementById('userSearch');
-            const addUserBtn = document.getElementById('addUserBtn');
-            
-            if (userSearch) {
-                userSearch.addEventListener('input', renderUsersTable);
-            }
-            
-            if (addUserBtn) {
-                addUserBtn.addEventListener('click', showAddUserModal);
-            }
+            document.getElementById('queryUsersBtn').addEventListener('click', renderUsersTable);
+            document.getElementById('addUserBtn').addEventListener('click', showAddUserModal);
         }
         
         // 渲染用户列表
@@ -3289,64 +3710,63 @@
         function handleAddUser(event) {
             event.preventDefault();
             
-            const username = document.getElementById('newUserUsername').value.trim();
-            const password = document.getElementById('newUserPassword').value.trim();
-            const name = document.getElementById('newUserName').value.trim();
+            const username = document.getElementById('newUserUsername').value;
+            const password = document.getElementById('newUserPassword').value;
+            const name = document.getElementById('newUserName').value;
             const role = document.getElementById('newUserRole').value;
             
             // 表单校验
             let isValid = true;
             
-            if (!username) {
-                document.getElementById('newUserUsernameError').classList.remove('hidden');
+            // 验证用户名
+            const usernameResult = validateUsername(username, { checkExists: true });
+            if (!usernameResult.valid) {
+                showError('newUserUsernameError', usernameResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newUserUsernameError').classList.add('hidden');
+                hideError('newUserUsernameError');
             }
             
-            if (!password) {
-                document.getElementById('newUserPasswordError').classList.remove('hidden');
+            // 验证密码
+            const passwordResult = validatePassword(password);
+            if (!passwordResult.valid) {
+                showError('newUserPasswordError', passwordResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newUserPasswordError').classList.add('hidden');
+                hideError('newUserPasswordError');
             }
             
-            if (!name) {
-                document.getElementById('newUserNameError').classList.remove('hidden');
+            // 验证姓名
+            const nameResult = validateName(name);
+            if (!nameResult.valid) {
+                showError('newUserNameError', nameResult.message);
                 isValid = false;
             } else {
-                document.getElementById('newUserNameError').classList.add('hidden');
+                hideError('newUserNameError');
             }
             
+            // 验证角色
             if (!role) {
-                document.getElementById('newUserRoleError').classList.remove('hidden');
+                showError('newUserRoleError', '请选择角色');
                 isValid = false;
             } else {
-                document.getElementById('newUserRoleError').classList.add('hidden');
+                hideError('newUserRoleError');
             }
             
             if (!isValid) return;
-            
-            // 检查用户名是否已存在
-            const existingUser = App.users.find(u => u.username === username);
-            if (existingUser) {
-                showToast('用户名已存在', 'error');
-                return;
-            }
             
             // 创建新用户
             const newId = App.users.length > 0 ? Math.max(...App.users.map(u => u.id)) + 1 : 1;
             const newUser = {
                 id: newId,
-                username: username,
-                password: password,
-                name: name,
+                username: username.trim(),
+                password: password.trim(),
+                name: name.trim(),
                 role: role
             };
             
             App.users.push(newUser);
             saveData();
-            
             closeModal();
             showToast('用户添加成功', 'success');
             renderUsersTable();
@@ -3383,6 +3803,7 @@
                                 <input type="password" id="editUserPassword"
                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
                                        placeholder="留空则不修改密码">
+                                <p id="editUserPasswordError" class="text-red-500 text-sm mt-1 hidden">请输入密码</p>
                             </div>
                             
                             <div>
@@ -3439,57 +3860,64 @@
             event.preventDefault();
             
             const id = parseInt(document.getElementById('editUserId').value);
-            const username = document.getElementById('editUserUsername').value.trim();
-            const password = document.getElementById('editUserPassword').value.trim();
-            const name = document.getElementById('editUserName').value.trim();
+            const username = document.getElementById('editUserUsername').value;
+            const password = document.getElementById('editUserPassword').value;
+            const name = document.getElementById('editUserName').value;
             const role = document.getElementById('editUserRole').value;
             
             // 表单校验
             let isValid = true;
             
-            if (!username) {
-                document.getElementById('editUserUsernameError').classList.remove('hidden');
+            // 验证用户名
+            const usernameResult = validateUsername(username, { checkExists: true, excludeId: id });
+            if (!usernameResult.valid) {
+                showError('editUserUsernameError', usernameResult.message);
                 isValid = false;
             } else {
-                document.getElementById('editUserUsernameError').classList.add('hidden');
+                hideError('editUserUsernameError');
             }
             
-            if (!name) {
-                document.getElementById('editUserNameError').classList.remove('hidden');
+            // 验证密码（允许为空，为空则不修改）
+            const passwordResult = validatePassword(password, { allowEmpty: true });
+            if (!passwordResult.valid) {
+                showError('editUserPasswordError', passwordResult.message);
                 isValid = false;
             } else {
-                document.getElementById('editUserNameError').classList.add('hidden');
+                hideError('editUserPasswordError');
             }
             
+            // 验证姓名
+            const nameResult = validateName(name);
+            if (!nameResult.valid) {
+                showError('editUserNameError', nameResult.message);
+                isValid = false;
+            } else {
+                hideError('editUserNameError');
+            }
+            
+            // 验证角色
             if (!role) {
-                document.getElementById('editUserRoleError').classList.remove('hidden');
+                showError('editUserRoleError', '请选择角色');
                 isValid = false;
             } else {
-                document.getElementById('editUserRoleError').classList.add('hidden');
+                hideError('editUserRoleError');
             }
             
             if (!isValid) return;
-            
-            // 检查用户名是否已存在（排除当前用户）
-            const existingUser = App.users.find(u => u.username === username && u.id !== id);
-            if (existingUser) {
-                showToast('用户名已存在', 'error');
-                return;
-            }
             
             // 更新用户信息
             const userIndex = App.users.findIndex(u => u.id === id);
             if (userIndex !== -1) {
                 App.users[userIndex] = {
                     ...App.users[userIndex],
-                    username: username,
-                    name: name,
+                    username: username.trim(),
+                    name: name.trim(),
                     role: role
                 };
                 
                 // 如果密码不为空，则更新密码
-                if (password) {
-                    App.users[userIndex].password = password;
+                if (password && password.trim() !== '') {
+                    App.users[userIndex].password = password.trim();
                 }
                 
                 saveData();
