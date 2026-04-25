@@ -326,6 +326,10 @@
                             <i class="fa fa-calendar-check-o mr-3"></i>
                             <span>考勤管理</span>
                         </a>
+                        <a href="#" class="sidebar-item flex items-center px-4 py-3 rounded-lg hidden" data-page="users" id="usersMenuItem">
+                            <i class="fa fa-user-circle mr-3"></i>
+                            <span>用户管理</span>
+                        </a>
                     </nav>
                 </div>
             </aside>
@@ -762,6 +766,57 @@
                         </div>
                     </div>
                 </div>
+                
+                <!-- 用户管理页面 -->
+                <div id="usersPage" class="page hidden">
+                    <div class="animate-fadeIn">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">用户管理</h2>
+                        
+                        <div class="bg-white rounded-xl shadow-md p-4 mb-6">
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="flex-1">
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                            <i class="fa fa-search"></i>
+                                        </span>
+                                        <input type="text" id="userSearch" 
+                                               class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                               placeholder="搜索用户名或姓名...">
+                                    </div>
+                                </div>
+                                
+                                <button id="addUserBtn" 
+                                        class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-2 rounded-lg font-medium btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                    <i class="fa fa-plus mr-2"></i>添加用户
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">ID</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">用户名</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">姓名</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">角色</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody">
+                                        <!-- 用户数据将通过JavaScript动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div id="noUsers" class="hidden text-center py-12 text-gray-500">
+                                <i class="fa fa-user-circle text-4xl text-gray-300 mb-4"></i>
+                                <p>暂无用户数据</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </main>
         </div>
     </div>
@@ -995,18 +1050,74 @@
         
         // 退出登录
         function handleLogout() {
+            // 关闭所有模态框
+            closeModal();
+            
+            // 清理状态
             App.currentUser = null;
+            App.currentPage = 'dashboard';
+            App.selectedStudents.clear();
+            
+            // 移除本地存储
             localStorage.removeItem('currentUser');
+            
+            // 显示登录页面
             showLoginPage();
+            
             showToast('已安全退出', 'success');
         }
         
         // 显示登录页面
         function showLoginPage() {
-            document.getElementById('loginPage').classList.remove('hidden');
-            document.getElementById('app').classList.add('hidden');
-            document.getElementById('username').value = '';
-            document.getElementById('password').value = '';
+            // 确保隐藏主应用
+            const app = document.getElementById('app');
+            const loginPage = document.getElementById('loginPage');
+            
+            if (app) {
+                app.classList.add('hidden');
+            }
+            
+            if (loginPage) {
+                loginPage.classList.remove('hidden');
+            }
+            
+            // 清空表单
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            
+            if (usernameInput) {
+                usernameInput.value = '';
+            }
+            
+            if (passwordInput) {
+                passwordInput.value = '';
+            }
+            
+            // 隐藏错误提示
+            const usernameError = document.getElementById('usernameError');
+            const passwordError = document.getElementById('passwordError');
+            
+            if (usernameError) {
+                usernameError.classList.add('hidden');
+            }
+            
+            if (passwordError) {
+                passwordError.classList.add('hidden');
+            }
+        }
+        
+        // 检查页面元素是否存在
+        function ensureElementsExist() {
+            const requiredElements = [
+                'loginPage', 'app', 'username', 'password', 
+                'loginForm', 'logoutBtn', 'modalContainer', 'toastContainer'
+            ];
+            
+            requiredElements.forEach(id => {
+                if (!document.getElementById(id)) {
+                    console.warn(`Element with id '${id}' not found`);
+                }
+            });
         }
         
         // 显示主应用
@@ -1020,12 +1131,23 @@
                 document.getElementById('currentUserMobile').textContent = App.currentUser.name;
             }
             
+            // 根据用户角色控制菜单显示
+            const usersMenuItem = document.getElementById('usersMenuItem');
+            if (usersMenuItem) {
+                if (App.currentUser && App.currentUser.role === 'admin') {
+                    usersMenuItem.classList.remove('hidden');
+                } else {
+                    usersMenuItem.classList.add('hidden');
+                }
+            }
+            
             // 初始化页面
             initDashboard();
             initStudentsPage();
             initCoursesPage();
             initGradesPage();
             initAttendancePage();
+            initUsersPage();
         }
         
         // 切换页面
@@ -1068,6 +1190,9 @@
                     break;
                 case 'attendance':
                     initAttendancePage();
+                    break;
+                case 'users':
+                    initUsersPage();
                     break;
             }
         }
@@ -3001,6 +3126,449 @@
             closeModal();
             showToast('考勤记录删除成功', 'success');
             renderAttendanceTable();
+        }
+        
+        // 初始化用户管理页面
+        function initUsersPage() {
+            renderUsersTable();
+            
+            // 绑定事件
+            const userSearch = document.getElementById('userSearch');
+            const addUserBtn = document.getElementById('addUserBtn');
+            
+            if (userSearch) {
+                userSearch.addEventListener('input', renderUsersTable);
+            }
+            
+            if (addUserBtn) {
+                addUserBtn.addEventListener('click', showAddUserModal);
+            }
+        }
+        
+        // 渲染用户列表
+        function renderUsersTable() {
+            const searchTerm = document.getElementById('userSearch') ? 
+                document.getElementById('userSearch').value.toLowerCase() : '';
+            const tableBody = document.getElementById('usersTableBody');
+            const noUsers = document.getElementById('noUsers');
+            
+            if (!tableBody || !noUsers) return;
+            
+            // 过滤用户数据
+            let filteredUsers = App.users.filter(user => {
+                return user.username.toLowerCase().includes(searchTerm) || 
+                       user.name.toLowerCase().includes(searchTerm);
+            });
+            
+            if (filteredUsers.length === 0) {
+                tableBody.innerHTML = '';
+                noUsers.classList.remove('hidden');
+                return;
+            }
+            
+            noUsers.classList.add('hidden');
+            
+            // 渲染表格
+            tableBody.innerHTML = filteredUsers.map(user => `
+                <tr class="table-row-hover border-t border-gray-200">
+                    <td class="px-4 py-3 text-sm text-gray-700">${user.id}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${user.username}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700 font-medium">${user.name}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-1 rounded-lg text-sm font-medium ${
+                            user.role === 'admin' ? 'bg-purple-100 text-purple-800' :
+                            'bg-blue-100 text-blue-800'
+                        }">
+                            ${user.role === 'admin' ? '管理员' : '老师'}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="flex space-x-2">
+                            <button class="text-indigo-600 hover:text-indigo-900 editUserBtn" data-id="${user.id}">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            ${user.role !== 'admin' ? `
+                                <button class="text-red-600 hover:text-red-900 deleteUserBtn" data-id="${user.id}">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // 绑定事件
+            document.querySelectorAll('.editUserBtn').forEach(btn => {
+                btn.addEventListener('click', () => showEditUserModal(parseInt(btn.dataset.id)));
+            });
+            
+            document.querySelectorAll('.deleteUserBtn').forEach(btn => {
+                btn.addEventListener('click', () => showDeleteUserConfirm(parseInt(btn.dataset.id)));
+            });
+        }
+        
+        // 显示添加用户模态框
+        function showAddUserModal() {
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">添加用户</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="addUserForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">用户名 *</label>
+                                <input type="text" id="newUserUsername" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入用户名">
+                                <p id="newUserUsernameError" class="text-red-500 text-sm mt-1 hidden">请输入用户名</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">密码 *</label>
+                                <input type="password" id="newUserPassword" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入密码">
+                                <p id="newUserPasswordError" class="text-red-500 text-sm mt-1 hidden">请输入密码</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">姓名 *</label>
+                                <input type="text" id="newUserName" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入姓名">
+                                <p id="newUserNameError" class="text-red-500 text-sm mt-1 hidden">请输入姓名</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">角色 *</label>
+                                <select id="newUserRole" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                    <option value="">请选择角色</option>
+                                    <option value="teacher">老师</option>
+                                    <option value="admin">管理员</option>
+                                </select>
+                                <p id="newUserRoleError" class="text-red-500 text-sm mt-1 hidden">请选择角色</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelAddUserBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            const addUserForm = document.getElementById('addUserForm');
+            const cancelAddUserBtn = document.getElementById('cancelAddUserBtn');
+            
+            if (addUserForm) {
+                addUserForm.addEventListener('submit', handleAddUser);
+            }
+            
+            if (cancelAddUserBtn) {
+                cancelAddUserBtn.addEventListener('click', closeModal);
+            }
+        }
+        
+        // 处理添加用户
+        function handleAddUser(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('newUserUsername').value.trim();
+            const password = document.getElementById('newUserPassword').value.trim();
+            const name = document.getElementById('newUserName').value.trim();
+            const role = document.getElementById('newUserRole').value;
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!username) {
+                document.getElementById('newUserUsernameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newUserUsernameError').classList.add('hidden');
+            }
+            
+            if (!password) {
+                document.getElementById('newUserPasswordError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newUserPasswordError').classList.add('hidden');
+            }
+            
+            if (!name) {
+                document.getElementById('newUserNameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newUserNameError').classList.add('hidden');
+            }
+            
+            if (!role) {
+                document.getElementById('newUserRoleError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newUserRoleError').classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 检查用户名是否已存在
+            const existingUser = App.users.find(u => u.username === username);
+            if (existingUser) {
+                showToast('用户名已存在', 'error');
+                return;
+            }
+            
+            // 创建新用户
+            const newId = App.users.length > 0 ? Math.max(...App.users.map(u => u.id)) + 1 : 1;
+            const newUser = {
+                id: newId,
+                username: username,
+                password: password,
+                name: name,
+                role: role
+            };
+            
+            App.users.push(newUser);
+            saveData();
+            
+            closeModal();
+            showToast('用户添加成功', 'success');
+            renderUsersTable();
+        }
+        
+        // 显示编辑用户模态框
+        function showEditUserModal(userId) {
+            const user = App.users.find(u => u.id === userId);
+            if (!user) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">编辑用户</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="editUserForm" class="space-y-4">
+                        <input type="hidden" id="editUserId" value="${user.id}">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">用户名 *</label>
+                                <input type="text" id="editUserUsername" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${user.username}">
+                                <p id="editUserUsernameError" class="text-red-500 text-sm mt-1 hidden">请输入用户名</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">密码 (留空则不修改)</label>
+                                <input type="password" id="editUserPassword"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="留空则不修改密码">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">姓名 *</label>
+                                <input type="text" id="editUserName" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${user.name}">
+                                <p id="editUserNameError" class="text-red-500 text-sm mt-1 hidden">请输入姓名</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">角色 *</label>
+                                <select id="editUserRole" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                    <option value="">请选择角色</option>
+                                    <option value="teacher" ${user.role === 'teacher' ? 'selected' : ''}>老师</option>
+                                    <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>管理员</option>
+                                </select>
+                                <p id="editUserRoleError" class="text-red-500 text-sm mt-1 hidden">请选择角色</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelEditUserBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            const editUserForm = document.getElementById('editUserForm');
+            const cancelEditUserBtn = document.getElementById('cancelEditUserBtn');
+            
+            if (editUserForm) {
+                editUserForm.addEventListener('submit', handleEditUser);
+            }
+            
+            if (cancelEditUserBtn) {
+                cancelEditUserBtn.addEventListener('click', closeModal);
+            }
+        }
+        
+        // 处理编辑用户
+        function handleEditUser(event) {
+            event.preventDefault();
+            
+            const id = parseInt(document.getElementById('editUserId').value);
+            const username = document.getElementById('editUserUsername').value.trim();
+            const password = document.getElementById('editUserPassword').value.trim();
+            const name = document.getElementById('editUserName').value.trim();
+            const role = document.getElementById('editUserRole').value;
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!username) {
+                document.getElementById('editUserUsernameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editUserUsernameError').classList.add('hidden');
+            }
+            
+            if (!name) {
+                document.getElementById('editUserNameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editUserNameError').classList.add('hidden');
+            }
+            
+            if (!role) {
+                document.getElementById('editUserRoleError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editUserRoleError').classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 检查用户名是否已存在（排除当前用户）
+            const existingUser = App.users.find(u => u.username === username && u.id !== id);
+            if (existingUser) {
+                showToast('用户名已存在', 'error');
+                return;
+            }
+            
+            // 更新用户信息
+            const userIndex = App.users.findIndex(u => u.id === id);
+            if (userIndex !== -1) {
+                App.users[userIndex] = {
+                    ...App.users[userIndex],
+                    username: username,
+                    name: name,
+                    role: role
+                };
+                
+                // 如果密码不为空，则更新密码
+                if (password) {
+                    App.users[userIndex].password = password;
+                }
+                
+                saveData();
+                closeModal();
+                showToast('用户信息更新成功', 'success');
+                renderUsersTable();
+            }
+        }
+        
+        // 显示删除用户确认对话框
+        function showDeleteUserConfirm(userId) {
+            const user = App.users.find(u => u.id === userId);
+            if (!user) return;
+            
+            // 不能删除自己
+            if (App.currentUser && App.currentUser.id === userId) {
+                showToast('不能删除当前登录用户', 'error');
+                return;
+            }
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">确认删除</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700">确定要删除用户 <span class="font-bold text-red-600">${user.name}</span> 吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销。</p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button id="cancelDeleteUserBtn"
+                                class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                            取消
+                        </button>
+                        <button id="confirmDeleteUserBtn" data-id="${userId}"
+                                class="px-4 py-2 bg-red-500 text-white rounded-lg btn-transition hover:bg-red-600">
+                            确认删除
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定按钮事件
+            const cancelDeleteUserBtn = document.getElementById('cancelDeleteUserBtn');
+            const confirmDeleteUserBtn = document.getElementById('confirmDeleteUserBtn');
+            
+            if (cancelDeleteUserBtn) {
+                cancelDeleteUserBtn.addEventListener('click', closeModal);
+            }
+            
+            if (confirmDeleteUserBtn) {
+                confirmDeleteUserBtn.addEventListener('click', handleDeleteUser);
+            }
+        }
+        
+        // 处理删除用户
+        function handleDeleteUser(event) {
+            const userId = parseInt(event.target.dataset.id);
+            
+            // 不能删除自己
+            if (App.currentUser && App.currentUser.id === userId) {
+                showToast('不能删除当前登录用户', 'error');
+                return;
+            }
+            
+            // 删除用户
+            App.users = App.users.filter(u => u.id !== userId);
+            
+            saveData();
+            closeModal();
+            showToast('用户删除成功', 'success');
+            renderUsersTable();
         }
         
         // 应用初始化
