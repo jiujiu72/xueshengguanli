@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生管理平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .animate-slideUp {
+            animation: slideUp 0.4s ease-out;
+        }
+        
+        .animate-slideDown {
+            animation: slideDown 0.4s ease-out;
+        }
+        
+        .animate-scaleIn {
+            animation: scaleIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes slideDown {
+            from { 
+                opacity: 0; 
+                transform: translateY(-20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes scaleIn {
+            from { 
+                opacity: 0; 
+                transform: scale(0.9); 
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1); 
+            }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .btn-transition {
+            transition: all 0.2s ease;
+        }
+        
+        .btn-transition:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .input-focus {
+            transition: all 0.2s ease;
+        }
+        
+        .input-focus:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+        
+        .sidebar-item {
+            transition: all 0.2s ease;
+        }
+        
+        .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-item.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left: 4px solid #fff;
+        }
+        
+        .toast {
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { 
+                opacity: 0; 
+                transform: translateX(100px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+        
+        .table-row-hover {
+            transition: background-color 0.2s ease;
+        }
+        
+        .table-row-hover:hover {
+            background-color: #f9fafb;
+        }
+        
+        .checkbox-label {
+            cursor: pointer;
+        }
+        
+        .checkbox-label input {
+            opacity: 0;
+            position: absolute;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+        
+        .checkmark {
+            height: 18px;
+            width: 18px;
+            background-color: #fff;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        
+        .checkbox-label:hover .checkmark {
+            border-color: #667eea;
+        }
+        
+        .checkbox-label input:checked ~ .checkmark {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        
+        .checkmark:after {
+            content: "";
+            display: none;
+        }
+        
+        .checkbox-label input:checked ~ .checkmark:after {
+            display: block;
+        }
+        
+        .checkbox-label .checkmark:after {
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .mobile-sidebar.open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- 登录页面 -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 animate-fadeIn">
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-graduation-cap text-4xl text-white"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800">学生管理平台</h1>
+                <p class="text-gray-500 mt-2">请登录您的账户</p>
+            </div>
+            
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700 mb-2">用户名</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                            <i class="fa fa-user"></i>
+                        </span>
+                        <input type="text" id="username" name="username" 
+                               class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                               placeholder="请输入用户名" required>
+                    </div>
+                    <p id="usernameError" class="text-red-500 text-sm mt-1 hidden">请输入用户名</p>
+                </div>
+                
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                            <i class="fa fa-lock"></i>
+                        </span>
+                        <input type="password" id="password" name="password" 
+                               class="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg input-focus outline-none"
+                               placeholder="请输入密码" required>
+                    </div>
+                    <p id="passwordError" class="text-red-500 text-sm mt-1 hidden">请输入密码</p>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="rememberMe" class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                        <span class="ml-2 text-sm text-gray-600">记住我</span>
+                    </label>
+                </div>
+                
+                <button type="submit" 
+                        class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 rounded-lg font-medium btn-transition hover:from-indigo-600 hover:to-purple-700">
+                    登录
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center text-sm text-gray-500">
+                <p>默认管理员账号: admin / admin123</p>
+                <p>默认老师账号: teacher / teacher123</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 主应用 -->
+    <div id="app" class="hidden">
+        <!-- 顶部导航栏 -->
+        <nav class="bg-white shadow-lg fixed top-0 left-0 right-0 z-50">
+            <div class="flex items-center justify-between px-4 py-3">
+                <div class="flex items-center">
+                    <button id="mobileMenuBtn" class="md:hidden mr-4 text-gray-600">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fa fa-graduation-cap text-white"></i>
+                        </div>
+                        <h1 class="text-xl font-bold text-gray-800 hidden sm:block">学生管理平台</h1>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center text-gray-600">
+                        <i class="fa fa-user-circle mr-2"></i>
+                        <span id="currentUser" class="font-medium"></span>
+                    </div>
+                    <button id="logoutBtn" class="flex items-center text-gray-600 hover:text-red-500 btn-transition">
+                        <i class="fa fa-sign-out mr-2"></i>
+                        <span class="hidden sm:inline">退出</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- 主内容区 -->
+        <div class="flex pt-16">
+            <!-- 侧边栏 -->
+            <aside id="sidebar" class="fixed left-0 top-16 bottom-0 w-64 bg-gradient-to-b from-indigo-500 to-purple-600 text-white mobile-sidebar md:translate-x-0">
+                <div class="p-4">
+                    <div class="mb-6 md:hidden">
+                        <div class="flex items-center text-white">
+                            <i class="fa fa-user-circle mr-2"></i>
+                            <span id="currentUserMobile" class="font-medium"></span>
+                        </div>
+                    </div>
+                    
+                    <nav class="space-y-2">
+                        <a href="#" class="sidebar-item active flex items-center px-4 py-3 rounded-lg" data-page="dashboard">
+                            <i class="fa fa-dashboard mr-3"></i>
+                            <span>仪表盘</span>
+                        </a>
+                        <a href="#" class="sidebar-item flex items-center px-4 py-3 rounded-lg" data-page="students">
+                            <i class="fa fa-users mr-3"></i>
+                            <span>学生管理</span>
+                        </a>
+                        <a href="#" class="sidebar-item flex items-center px-4 py-3 rounded-lg" data-page="courses">
+                            <i class="fa fa-book mr-3"></i>
+                            <span>课程管理</span>
+                        </a>
+                        <a href="#" class="sidebar-item flex items-center px-4 py-3 rounded-lg" data-page="grades">
+                            <i class="fa fa-bar-chart mr-3"></i>
+                            <span>成绩管理</span>
+                        </a>
+                        <a href="#" class="sidebar-item flex items-center px-4 py-3 rounded-lg" data-page="attendance">
+                            <i class="fa fa-calendar-check-o mr-3"></i>
+                            <span>考勤管理</span>
+                        </a>
+                    </nav>
+                </div>
+            </aside>
+            
+            <!-- 主内容 -->
+            <main class="flex-1 ml-0 md:ml-64 p-4 md:p-6">
+                <!-- 仪表盘页面 -->
+                <div id="dashboardPage" class="page">
+                    <div class="animate-fadeIn">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">仪表盘</h2>
+                        
+                        <!-- 统计卡片 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">总学生数</p>
+                                        <p id="totalStudents" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-users text-blue-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">总课程数</p>
+                                        <p id="totalCourses" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-book text-green-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">本月考勤率</p>
+                                        <p id="attendanceRate" class="text-3xl font-bold text-gray-800 mt-2">0%</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-calendar-check-o text-yellow-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">平均成绩</p>
+                                        <p id="averageGrade" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-bar-chart text-purple-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 图表区域 -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">成绩分布</h3>
+                                <div class="h-64">
+                                    <canvas id="gradeDistributionChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">各班级平均成绩</h3>
+                                <div class="h-64">
+                                    <canvas id="classAverageChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 学生管理页面 -->
+                <div id="studentsPage" class="page hidden">
+                    <div class="animate-fadeIn">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">学生管理</h2>
+                        
+                        <!-- 搜索和筛选 -->
+                        <div class="bg-white rounded-xl shadow-md p-4 mb-6">
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="flex-1">
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                            <i class="fa fa-search"></i>
+                                        </span>
+                                        <input type="text" id="studentSearch" 
+                                               class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                               placeholder="搜索学生姓名或学号...">
+                                    </div>
+                                </div>
+                                
+                                <div class="w-full md:w-48">
+                                    <select id="studentClassFilter" 
+                                            class="w-full py-2 px-3 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                        <option value="">所有班级</option>
+                                    </select>
+                                </div>
+                                
+                                <button id="addStudentBtn" 
+                                        class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-2 rounded-lg font-medium btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                    <i class="fa fa-plus mr-2"></i>添加学生
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 批量操作 -->
+                        <div id="batchActions" class="bg-white rounded-xl shadow-md p-4 mb-6 hidden">
+                            <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                                <p class="text-gray-700">
+                                    已选择 <span id="selectedCount" class="font-bold text-indigo-600">0</span> 个学生
+                                </p>
+                                <button id="deleteSelectedBtn" 
+                                        class="bg-red-500 text-white px-4 py-2 rounded-lg font-medium btn-transition hover:bg-red-600">
+                                    <i class="fa fa-trash mr-2"></i>删除选中
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 学生列表 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="w-12 px-4 py-3 text-left">
+                                                <label class="checkbox-label">
+                                                    <input type="checkbox" id="selectAllStudents">
+                                                    <span class="checkmark"></span>
+                                                </label>
+                                            </th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">学号</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">姓名</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">班级</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">性别</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">联系电话</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="studentsTableBody">
+                                        <!-- 学生数据将通过JavaScript动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div id="noStudents" class="hidden text-center py-12 text-gray-500">
+                                <i class="fa fa-users text-4xl text-gray-300 mb-4"></i>
+                                <p>暂无学生数据</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 课程管理页面 -->
+                <div id="coursesPage" class="page hidden">
+                    <div class="animate-fadeIn">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">课程管理</h2>
+                        
+                        <div class="bg-white rounded-xl shadow-md p-4 mb-6">
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="flex-1">
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                            <i class="fa fa-search"></i>
+                                        </span>
+                                        <input type="text" id="courseSearch" 
+                                               class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                               placeholder="搜索课程名称...">
+                                    </div>
+                                </div>
+                                
+                                <button id="addCourseBtn" 
+                                        class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-2 rounded-lg font-medium btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                    <i class="fa fa-plus mr-2"></i>添加课程
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">课程编号</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">课程名称</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">授课教师</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">学分</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="coursesTableBody">
+                                        <!-- 课程数据将通过JavaScript动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div id="noCourses" class="hidden text-center py-12 text-gray-500">
+                                <i class="fa fa-book text-4xl text-gray-300 mb-4"></i>
+                                <p>暂无课程数据</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成绩管理页面 -->
+                <div id="gradesPage" class="page hidden">
+                    <div class="animate-fadeIn">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">成绩管理</h2>
+                        
+                        <!-- 筛选条件 -->
+                        <div class="bg-white rounded-xl shadow-md p-4 mb-6">
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="w-full md:w-48">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">选择班级</label>
+                                    <select id="gradeClassFilter" 
+                                            class="w-full py-2 px-3 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                        <option value="">所有班级</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="w-full md:w-48">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">选择课程</label>
+                                    <select id="gradeCourseFilter" 
+                                            class="w-full py-2 px-3 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                        <option value="">所有课程</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="flex items-end">
+                                    <button id="queryGradesBtn" 
+                                            class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-2 rounded-lg font-medium btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                        <i class="fa fa-search mr-2"></i>查询
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-end">
+                                    <button id="addGradeBtn" 
+                                            class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-2 rounded-lg font-medium btn-transition hover:from-green-600 hover:to-emerald-700">
+                                        <i class="fa fa-plus mr-2"></i>录入成绩
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 成绩统计 -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">平均分</p>
+                                        <p id="gradeAverage" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-calculator text-blue-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">最高分</p>
+                                        <p id="gradeMax" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-trophy text-green-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">最低分</p>
+                                        <p id="gradeMin" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-exclamation-circle text-red-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 成绩列表 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">排名</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">学号</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">姓名</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">班级</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">课程</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">成绩</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="gradesTableBody">
+                                        <!-- 成绩数据将通过JavaScript动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div id="noGrades" class="hidden text-center py-12 text-gray-500">
+                                <i class="fa fa-bar-chart text-4xl text-gray-300 mb-4"></i>
+                                <p>暂无成绩数据</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 考勤管理页面 -->
+                <div id="attendancePage" class="page hidden">
+                    <div class="animate-fadeIn">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">考勤管理</h2>
+                        
+                        <!-- 筛选条件 -->
+                        <div class="bg-white rounded-xl shadow-md p-4 mb-6">
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="w-full md:w-48">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">选择班级</label>
+                                    <select id="attendanceClassFilter" 
+                                            class="w-full py-2 px-3 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                        <option value="">所有班级</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="w-full md:w-48">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">选择日期</label>
+                                    <input type="date" id="attendanceDate" 
+                                           class="w-full py-2 px-3 border border-gray-300 rounded-lg input-focus outline-none">
+                                </div>
+                                
+                                <div class="flex items-end">
+                                    <button id="queryAttendanceBtn" 
+                                            class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-2 rounded-lg font-medium btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                        <i class="fa fa-search mr-2"></i>查询
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-end">
+                                    <button id="addAttendanceBtn" 
+                                            class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-2 rounded-lg font-medium btn-transition hover:from-green-600 hover:to-emerald-700">
+                                        <i class="fa fa-plus mr-2"></i>录入考勤
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 考勤统计 -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">应到人数</p>
+                                        <p id="attendanceTotal" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-users text-blue-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">实到人数</p>
+                                        <p id="attendancePresent" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-check-circle text-green-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">请假人数</p>
+                                        <p id="attendanceLeave" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-clock-o text-yellow-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm">迟到人数</p>
+                                        <p id="attendanceLate" class="text-3xl font-bold text-gray-800 mt-2">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                        <i class="fa fa-exclamation-triangle text-red-500 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 考勤列表 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">日期</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">学号</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">姓名</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">班级</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">状态</th>
+                                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="attendanceTableBody">
+                                        <!-- 考勤数据将通过JavaScript动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div id="noAttendance" class="hidden text-center py-12 text-gray-500">
+                                <i class="fa fa-calendar-check-o text-4xl text-gray-300 mb-4"></i>
+                                <p>暂无考勤数据</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- 模态框容器 -->
+    <div id="modalContainer" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div id="modalContent" class="bg-white rounded-xl shadow-2xl w-full max-w-2xl animate-scaleIn">
+                <!-- 模态框内容将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 提示消息容器 -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2">
+        <!-- 提示消息将通过JavaScript动态生成 -->
+    </div>
+    
+    <script>
+        // 应用状态
+        const App = {
+            currentUser: null,
+            currentPage: 'dashboard',
+            students: [],
+            courses: [],
+            grades: [],
+            attendance: [],
+            users: [
+                { id: 1, username: 'admin', password: 'admin123', role: 'admin', name: '管理员' },
+                { id: 2, username: 'teacher', password: 'teacher123', role: 'teacher', name: '张老师' }
+            ],
+            selectedStudents: new Set()
+        };
+        
+        // 初始化示例数据
+        function initSampleData() {
+            // 检查是否已有数据
+            if (localStorage.getItem('students') && localStorage.getItem('students').length > 2) {
+                return;
+            }
+            
+            // 示例学生数据
+            const sampleStudents = [
+                { id: 1, studentId: '2024001', name: '张三', class: '高一(1)班', gender: '男', phone: '13800138001' },
+                { id: 2, studentId: '2024002', name: '李四', class: '高一(1)班', gender: '男', phone: '13800138002' },
+                { id: 3, studentId: '2024003', name: '王五', class: '高一(2)班', gender: '女', phone: '13800138003' },
+                { id: 4, studentId: '2024004', name: '赵六', class: '高一(2)班', gender: '男', phone: '13800138004' },
+                { id: 5, studentId: '2024005', name: '孙七', class: '高一(1)班', gender: '女', phone: '13800138005' },
+                { id: 6, studentId: '2024006', name: '周八', class: '高一(3)班', gender: '男', phone: '13800138006' },
+                { id: 7, studentId: '2024007', name: '吴九', class: '高一(3)班', gender: '女', phone: '13800138007' },
+                { id: 8, studentId: '2024008', name: '郑十', class: '高一(2)班', gender: '男', phone: '13800138008' }
+            ];
+            
+            // 示例课程数据
+            const sampleCourses = [
+                { id: 1, courseId: 'C001', name: '语文', teacher: '李老师', credits: 3 },
+                { id: 2, courseId: 'C002', name: '数学', teacher: '王老师', credits: 4 },
+                { id: 3, courseId: 'C003', name: '英语', teacher: '张老师', credits: 3 },
+                { id: 4, courseId: 'C004', name: '物理', teacher: '刘老师', credits: 3 },
+                { id: 5, courseId: 'C005', name: '化学', teacher: '陈老师', credits: 3 }
+            ];
+            
+            // 示例成绩数据
+            const sampleGrades = [
+                { id: 1, studentId: '2024001', studentName: '张三', className: '高一(1)班', courseId: 'C001', courseName: '语文', score: 85 },
+                { id: 2, studentId: '2024001', studentName: '张三', className: '高一(1)班', courseId: 'C002', courseName: '数学', score: 92 },
+                { id: 3, studentId: '2024001', studentName: '张三', className: '高一(1)班', courseId: 'C003', courseName: '英语', score: 78 },
+                { id: 4, studentId: '2024002', studentName: '李四', className: '高一(1)班', courseId: 'C001', courseName: '语文', score: 76 },
+                { id: 5, studentId: '2024002', studentName: '李四', className: '高一(1)班', courseId: 'C002', courseName: '数学', score: 88 },
+                { id: 6, studentId: '2024002', studentName: '李四', className: '高一(1)班', courseId: 'C003', courseName: '英语', score: 95 },
+                { id: 7, studentId: '2024003', studentName: '王五', className: '高一(2)班', courseId: 'C001', courseName: '语文', score: 90 },
+                { id: 8, studentId: '2024003', studentName: '王五', className: '高一(2)班', courseId: 'C002', courseName: '数学', score: 85 },
+                { id: 9, studentId: '2024003', studentName: '王五', className: '高一(2)班', courseId: 'C003', courseName: '英语', score: 82 },
+                { id: 10, studentId: '2024004', studentName: '赵六', className: '高一(2)班', courseId: 'C001', courseName: '语文', score: 88 },
+                { id: 11, studentId: '2024004', studentName: '赵六', className: '高一(2)班', courseId: 'C002', courseName: '数学', score: 79 },
+                { id: 12, studentId: '2024004', studentName: '赵六', className: '高一(2)班', courseId: 'C003', courseName: '英语', score: 91 }
+            ];
+            
+            // 示例考勤数据
+            const today = new Date().toISOString().split('T')[0];
+            const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+            
+            const sampleAttendance = [
+                { id: 1, date: today, studentId: '2024001', studentName: '张三', className: '高一(1)班', status: 'present' },
+                { id: 2, date: today, studentId: '2024002', studentName: '李四', className: '高一(1)班', status: 'present' },
+                { id: 3, date: today, studentId: '2024003', studentName: '王五', className: '高一(2)班', status: 'late' },
+                { id: 4, date: today, studentId: '2024004', studentName: '赵六', className: '高一(2)班', status: 'present' },
+                { id: 5, date: yesterday, studentId: '2024001', studentName: '张三', className: '高一(1)班', status: 'present' },
+                { id: 6, date: yesterday, studentId: '2024002', studentName: '李四', className: '高一(1)班', status: 'leave' },
+                { id: 7, date: yesterday, studentId: '2024003', studentName: '王五', className: '高一(2)班', status: 'present' },
+                { id: 8, date: yesterday, studentId: '2024004', studentName: '赵六', className: '高一(2)班', status: 'present' }
+            ];
+            
+            // 保存到localStorage
+            localStorage.setItem('students', JSON.stringify(sampleStudents));
+            localStorage.setItem('courses', JSON.stringify(sampleCourses));
+            localStorage.setItem('grades', JSON.stringify(sampleGrades));
+            localStorage.setItem('attendance', JSON.stringify(sampleAttendance));
+            localStorage.setItem('users', JSON.stringify(App.users));
+        }
+        
+        // 从本地存储加载数据
+        function loadData() {
+            App.students = JSON.parse(localStorage.getItem('students') || '[]');
+            App.courses = JSON.parse(localStorage.getItem('courses') || '[]');
+            App.grades = JSON.parse(localStorage.getItem('grades') || '[]');
+            App.attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+            
+            const savedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+            if (savedUsers.length > 0) {
+                App.users = savedUsers;
+            }
+        }
+        
+        // 保存数据到本地存储
+        function saveData() {
+            localStorage.setItem('students', JSON.stringify(App.students));
+            localStorage.setItem('courses', JSON.stringify(App.courses));
+            localStorage.setItem('grades', JSON.stringify(App.grades));
+            localStorage.setItem('attendance', JSON.stringify(App.attendance));
+            localStorage.setItem('users', JSON.stringify(App.users));
+        }
+        
+        // 显示提示消息
+        function showToast(message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            let bgColor, icon;
+            switch(type) {
+                case 'success':
+                    bgColor = 'bg-green-500';
+                    icon = 'fa-check-circle';
+                    break;
+                case 'error':
+                    bgColor = 'bg-red-500';
+                    icon = 'fa-exclamation-circle';
+                    break;
+                case 'warning':
+                    bgColor = 'bg-yellow-500';
+                    icon = 'fa-exclamation-triangle';
+                    break;
+                default:
+                    bgColor = 'bg-blue-500';
+                    icon = 'fa-info-circle';
+            }
+            
+            toast.className = `toast ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg flex items-center`;
+            toast.innerHTML = `
+                <i class="fa ${icon} mr-3"></i>
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // 3秒后自动移除
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => {
+                    toastContainer.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+        
+        // 显示模态框
+        function showModal(content) {
+            const modalContainer = document.getElementById('modalContainer');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.innerHTML = content;
+            modalContainer.classList.remove('hidden');
+            
+            // 绑定关闭按钮事件
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', closeModal);
+            }
+            
+            // 点击遮罩层关闭模态框
+            modalContainer.querySelector('.modal-overlay').addEventListener('click', closeModal);
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            const modalContainer = document.getElementById('modalContainer');
+            modalContainer.classList.add('hidden');
+        }
+        
+        // 登录功能
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const usernameError = document.getElementById('usernameError');
+            const passwordError = document.getElementById('passwordError');
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!username) {
+                usernameError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                usernameError.classList.add('hidden');
+            }
+            
+            if (!password) {
+                passwordError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                passwordError.classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 查找用户
+            const user = App.users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                App.currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showApp();
+                showToast(`欢迎回来，${user.name}！`, 'success');
+            } else {
+                showToast('用户名或密码错误', 'error');
+            }
+        }
+        
+        // 退出登录
+        function handleLogout() {
+            App.currentUser = null;
+            localStorage.removeItem('currentUser');
+            showLoginPage();
+            showToast('已安全退出', 'success');
+        }
+        
+        // 显示登录页面
+        function showLoginPage() {
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('app').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+        
+        // 显示主应用
+        function showApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('app').classList.remove('hidden');
+            
+            // 更新当前用户显示
+            if (App.currentUser) {
+                document.getElementById('currentUser').textContent = App.currentUser.name;
+                document.getElementById('currentUserMobile').textContent = App.currentUser.name;
+            }
+            
+            // 初始化页面
+            initDashboard();
+            initStudentsPage();
+            initCoursesPage();
+            initGradesPage();
+            initAttendancePage();
+        }
+        
+        // 切换页面
+        function switchPage(pageName) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // 显示目标页面
+            document.getElementById(`${pageName}Page`).classList.remove('hidden');
+            
+            // 更新侧边栏激活状态
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.page === pageName) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // 关闭移动端菜单
+            document.getElementById('sidebar').classList.remove('open');
+            
+            // 更新当前页面
+            App.currentPage = pageName;
+            
+            // 根据页面执行初始化
+            switch(pageName) {
+                case 'dashboard':
+                    initDashboard();
+                    break;
+                case 'students':
+                    initStudentsPage();
+                    break;
+                case 'courses':
+                    initCoursesPage();
+                    break;
+                case 'grades':
+                    initGradesPage();
+                    break;
+                case 'attendance':
+                    initAttendancePage();
+                    break;
+            }
+        }
+        
+        // 初始化仪表盘
+        function initDashboard() {
+            // 更新统计数据
+            document.getElementById('totalStudents').textContent = App.students.length;
+            document.getElementById('totalCourses').textContent = App.courses.length;
+            
+            // 计算平均成绩
+            if (App.grades.length > 0) {
+                const totalScore = App.grades.reduce((sum, grade) => sum + grade.score, 0);
+                const avgScore = Math.round(totalScore / App.grades.length);
+                document.getElementById('averageGrade').textContent = avgScore;
+            } else {
+                document.getElementById('averageGrade').textContent = '0';
+            }
+            
+            // 计算考勤率
+            if (App.attendance.length > 0) {
+                const presentCount = App.attendance.filter(a => a.status === 'present').length;
+                const attendanceRate = Math.round((presentCount / App.attendance.length) * 100);
+                document.getElementById('attendanceRate').textContent = `${attendanceRate}%`;
+            } else {
+                document.getElementById('attendanceRate').textContent = '0%';
+            }
+            
+            // 初始化图表
+            initCharts();
+        }
+        
+        // 初始化图表
+        function initCharts() {
+            // 成绩分布图表
+            const gradeDistributionCtx = document.getElementById('gradeDistributionChart').getContext('2d');
+            
+            // 计算成绩分布
+            const gradeRanges = {
+                '90-100': 0,
+                '80-89': 0,
+                '70-79': 0,
+                '60-69': 0,
+                '60以下': 0
+            };
+            
+            App.grades.forEach(grade => {
+                if (grade.score >= 90) gradeRanges['90-100']++;
+                else if (grade.score >= 80) gradeRanges['80-89']++;
+                else if (grade.score >= 70) gradeRanges['70-79']++;
+                else if (grade.score >= 60) gradeRanges['60-69']++;
+                else gradeRanges['60以下']++;
+            });
+            
+            // 销毁已存在的图表
+            if (window.gradeDistributionChart) {
+                window.gradeDistributionChart.destroy();
+            }
+            
+            window.gradeDistributionChart = new Chart(gradeDistributionCtx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(gradeRanges),
+                    datasets: [{
+                        label: '学生人数',
+                        data: Object.values(gradeRanges),
+                        backgroundColor: [
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(255, 159, 64, 0.7)',
+                            'rgba(255, 99, 132, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(255, 159, 64, 1)',
+                            'rgba(255, 99, 132, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+            
+            // 各班级平均成绩图表
+            const classAverageCtx = document.getElementById('classAverageChart').getContext('2d');
+            
+            // 计算各班级平均成绩
+            const classScores = {};
+            App.students.forEach(student => {
+                classScores[student.class] = { total: 0, count: 0 };
+            });
+            
+            App.grades.forEach(grade => {
+                if (classScores[grade.className]) {
+                    classScores[grade.className].total += grade.score;
+                    classScores[grade.className].count++;
+                }
+            });
+            
+            const classNames = Object.keys(classScores);
+            const classAverages = classNames.map(className => {
+                const data = classScores[className];
+                return data.count > 0 ? Math.round(data.total / data.count) : 0;
+            });
+            
+            // 销毁已存在的图表
+            if (window.classAverageChart) {
+                window.classAverageChart.destroy();
+            }
+            
+            window.classAverageChart = new Chart(classAverageCtx, {
+                type: 'radar',
+                data: {
+                    labels: classNames,
+                    datasets: [{
+                        label: '平均成绩',
+                        data: classAverages,
+                        backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(102, 126, 234, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+        
+        // 初始化学生管理页面
+        function initStudentsPage() {
+            // 更新班级筛选选项
+            updateClassFilters();
+            
+            // 渲染学生列表
+            renderStudentsTable();
+            
+            // 绑定事件
+            document.getElementById('studentSearch').addEventListener('input', renderStudentsTable);
+            document.getElementById('studentClassFilter').addEventListener('change', renderStudentsTable);
+            document.getElementById('addStudentBtn').addEventListener('click', showAddStudentModal);
+            document.getElementById('selectAllStudents').addEventListener('change', handleSelectAllStudents);
+            document.getElementById('deleteSelectedBtn').addEventListener('click', handleDeleteSelectedStudents);
+        }
+        
+        // 更新班级筛选选项
+        function updateClassFilters() {
+            const classes = [...new Set(App.students.map(s => s.class))];
+            const filters = ['studentClassFilter', 'gradeClassFilter', 'attendanceClassFilter'];
+            
+            filters.forEach(filterId => {
+                const select = document.getElementById(filterId);
+                if (select) {
+                    const currentValue = select.value;
+                    select.innerHTML = '<option value="">所有班级</option>';
+                    classes.forEach(className => {
+                        const option = document.createElement('option');
+                        option.value = className;
+                        option.textContent = className;
+                        if (currentValue === className) {
+                            option.selected = true;
+                        }
+                        select.appendChild(option);
+                    });
+                }
+            });
+        }
+        
+        // 渲染学生列表
+        function renderStudentsTable() {
+            const searchTerm = document.getElementById('studentSearch').value.toLowerCase();
+            const classFilter = document.getElementById('studentClassFilter').value;
+            const tableBody = document.getElementById('studentsTableBody');
+            const noStudents = document.getElementById('noStudents');
+            
+            // 过滤学生数据
+            let filteredStudents = App.students.filter(student => {
+                const matchesSearch = student.name.toLowerCase().includes(searchTerm) || 
+                                     student.studentId.toLowerCase().includes(searchTerm);
+                const matchesClass = !classFilter || student.class === classFilter;
+                return matchesSearch && matchesClass;
+            });
+            
+            if (filteredStudents.length === 0) {
+                tableBody.innerHTML = '';
+                noStudents.classList.remove('hidden');
+                return;
+            }
+            
+            noStudents.classList.add('hidden');
+            
+            // 渲染表格
+            tableBody.innerHTML = filteredStudents.map(student => `
+                <tr class="table-row-hover border-t border-gray-200">
+                    <td class="px-4 py-3">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="studentCheckbox" data-id="${student.id}" 
+                                ${App.selectedStudents.has(student.id) ? 'checked' : ''}>
+                            <span class="checkmark"></span>
+                        </label>
+                    </td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${student.studentId}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700 font-medium">${student.name}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${student.class}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${student.gender}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${student.phone}</td>
+                    <td class="px-4 py-3">
+                        <div class="flex space-x-2">
+                            <button class="text-indigo-600 hover:text-indigo-900 editStudentBtn" data-id="${student.id}">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button class="text-red-600 hover:text-red-900 deleteStudentBtn" data-id="${student.id}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // 绑定事件
+            document.querySelectorAll('.studentCheckbox').forEach(checkbox => {
+                checkbox.addEventListener('change', handleStudentCheckboxChange);
+            });
+            
+            document.querySelectorAll('.editStudentBtn').forEach(btn => {
+                btn.addEventListener('click', () => showEditStudentModal(parseInt(btn.dataset.id)));
+            });
+            
+            document.querySelectorAll('.deleteStudentBtn').forEach(btn => {
+                btn.addEventListener('click', () => showDeleteStudentConfirm(parseInt(btn.dataset.id)));
+            });
+            
+            // 更新批量操作区域
+            updateBatchActions();
+        }
+        
+        // 处理学生复选框变化
+        function handleStudentCheckboxChange(event) {
+            const studentId = parseInt(event.target.dataset.id);
+            
+            if (event.target.checked) {
+                App.selectedStudents.add(studentId);
+            } else {
+                App.selectedStudents.delete(studentId);
+            }
+            
+            updateBatchActions();
+            updateSelectAllCheckbox();
+        }
+        
+        // 处理全选
+        function handleSelectAllStudents(event) {
+            const isChecked = event.target.checked;
+            const checkboxes = document.querySelectorAll('.studentCheckbox');
+            
+            checkboxes.forEach(checkbox => {
+                const studentId = parseInt(checkbox.dataset.id);
+                checkbox.checked = isChecked;
+                
+                if (isChecked) {
+                    App.selectedStudents.add(studentId);
+                } else {
+                    App.selectedStudents.delete(studentId);
+                }
+            });
+            
+            updateBatchActions();
+        }
+        
+        // 更新全选复选框状态
+        function updateSelectAllCheckbox() {
+            const selectAll = document.getElementById('selectAllStudents');
+            const checkboxes = document.querySelectorAll('.studentCheckbox');
+            
+            if (checkboxes.length === 0) {
+                selectAll.checked = false;
+                return;
+            }
+            
+            const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+            const someChecked = Array.from(checkboxes).some(checkbox => checkbox.checked);
+            
+            selectAll.checked = allChecked;
+            selectAll.indeterminate = someChecked && !allChecked;
+        }
+        
+        // 更新批量操作区域
+        function updateBatchActions() {
+            const batchActions = document.getElementById('batchActions');
+            const selectedCount = document.getElementById('selectedCount');
+            
+            if (App.selectedStudents.size > 0) {
+                batchActions.classList.remove('hidden');
+                selectedCount.textContent = App.selectedStudents.size;
+            } else {
+                batchActions.classList.add('hidden');
+            }
+        }
+        
+        // 显示添加学生模态框
+        function showAddStudentModal() {
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">添加学生</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="addStudentForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">学号 *</label>
+                                <input type="text" id="newStudentId" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入学号">
+                                <p id="newStudentIdError" class="text-red-500 text-sm mt-1 hidden">请输入学号</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">姓名 *</label>
+                                <input type="text" id="newStudentName" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入姓名">
+                                <p id="newStudentNameError" class="text-red-500 text-sm mt-1 hidden">请输入姓名</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">班级 *</label>
+                                <input type="text" id="newStudentClass" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入班级">
+                                <p id="newStudentClassError" class="text-red-500 text-sm mt-1 hidden">请输入班级</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">性别 *</label>
+                                <select id="newStudentGender" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                    <option value="">请选择</option>
+                                    <option value="男">男</option>
+                                    <option value="女">女</option>
+                                </select>
+                                <p id="newStudentGenderError" class="text-red-500 text-sm mt-1 hidden">请选择性别</p>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">联系电话</label>
+                                <input type="tel" id="newStudentPhone"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入联系电话">
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelAddStudentBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            document.getElementById('addStudentForm').addEventListener('submit', handleAddStudent);
+            document.getElementById('cancelAddStudentBtn').addEventListener('click', closeModal);
+        }
+        
+        // 处理添加学生
+        function handleAddStudent(event) {
+            event.preventDefault();
+            
+            const studentId = document.getElementById('newStudentId').value.trim();
+            const name = document.getElementById('newStudentName').value.trim();
+            const class_ = document.getElementById('newStudentClass').value.trim();
+            const gender = document.getElementById('newStudentGender').value;
+            const phone = document.getElementById('newStudentPhone').value.trim();
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!studentId) {
+                document.getElementById('newStudentIdError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newStudentIdError').classList.add('hidden');
+            }
+            
+            if (!name) {
+                document.getElementById('newStudentNameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newStudentNameError').classList.add('hidden');
+            }
+            
+            if (!class_) {
+                document.getElementById('newStudentClassError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newStudentClassError').classList.add('hidden');
+            }
+            
+            if (!gender) {
+                document.getElementById('newStudentGenderError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newStudentGenderError').classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 检查学号是否已存在
+            const existingStudent = App.students.find(s => s.studentId === studentId);
+            if (existingStudent) {
+                showToast('学号已存在', 'error');
+                return;
+            }
+            
+            // 创建新学生
+            const newId = App.students.length > 0 ? Math.max(...App.students.map(s => s.id)) + 1 : 1;
+            const newStudent = {
+                id: newId,
+                studentId: studentId,
+                name: name,
+                class: class_,
+                gender: gender,
+                phone: phone
+            };
+            
+            App.students.push(newStudent);
+            saveData();
+            
+            closeModal();
+            showToast('学生添加成功', 'success');
+            renderStudentsTable();
+            updateClassFilters();
+        }
+        
+        // 显示编辑学生模态框
+        function showEditStudentModal(studentId) {
+            const student = App.students.find(s => s.id === studentId);
+            if (!student) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">编辑学生</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="editStudentForm" class="space-y-4">
+                        <input type="hidden" id="editStudentId" value="${student.id}">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">学号 *</label>
+                                <input type="text" id="editStudentStudentId" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${student.studentId}">
+                                <p id="editStudentStudentIdError" class="text-red-500 text-sm mt-1 hidden">请输入学号</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">姓名 *</label>
+                                <input type="text" id="editStudentName" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${student.name}">
+                                <p id="editStudentNameError" class="text-red-500 text-sm mt-1 hidden">请输入姓名</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">班级 *</label>
+                                <input type="text" id="editStudentClass" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${student.class}">
+                                <p id="editStudentClassError" class="text-red-500 text-sm mt-1 hidden">请输入班级</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">性别 *</label>
+                                <select id="editStudentGender" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                    <option value="">请选择</option>
+                                    <option value="男" ${student.gender === '男' ? 'selected' : ''}>男</option>
+                                    <option value="女" ${student.gender === '女' ? 'selected' : ''}>女</option>
+                                </select>
+                                <p id="editStudentGenderError" class="text-red-500 text-sm mt-1 hidden">请选择性别</p>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">联系电话</label>
+                                <input type="tel" id="editStudentPhone"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${student.phone || ''}">
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelEditStudentBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            document.getElementById('editStudentForm').addEventListener('submit', handleEditStudent);
+            document.getElementById('cancelEditStudentBtn').addEventListener('click', closeModal);
+        }
+        
+        // 处理编辑学生
+        function handleEditStudent(event) {
+            event.preventDefault();
+            
+            const id = parseInt(document.getElementById('editStudentId').value);
+            const studentId = document.getElementById('editStudentStudentId').value.trim();
+            const name = document.getElementById('editStudentName').value.trim();
+            const class_ = document.getElementById('editStudentClass').value.trim();
+            const gender = document.getElementById('editStudentGender').value;
+            const phone = document.getElementById('editStudentPhone').value.trim();
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!studentId) {
+                document.getElementById('editStudentStudentIdError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editStudentStudentIdError').classList.add('hidden');
+            }
+            
+            if (!name) {
+                document.getElementById('editStudentNameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editStudentNameError').classList.add('hidden');
+            }
+            
+            if (!class_) {
+                document.getElementById('editStudentClassError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editStudentClassError').classList.add('hidden');
+            }
+            
+            if (!gender) {
+                document.getElementById('editStudentGenderError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editStudentGenderError').classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 检查学号是否已存在（排除当前学生）
+            const existingStudent = App.students.find(s => s.studentId === studentId && s.id !== id);
+            if (existingStudent) {
+                showToast('学号已存在', 'error');
+                return;
+            }
+            
+            // 更新学生信息
+            const studentIndex = App.students.findIndex(s => s.id === id);
+            if (studentIndex !== -1) {
+                App.students[studentIndex] = {
+                    ...App.students[studentIndex],
+                    studentId: studentId,
+                    name: name,
+                    class: class_,
+                    gender: gender,
+                    phone: phone
+                };
+                
+                saveData();
+                closeModal();
+                showToast('学生信息更新成功', 'success');
+                renderStudentsTable();
+                updateClassFilters();
+            }
+        }
+        
+        // 显示删除学生确认对话框
+        function showDeleteStudentConfirm(studentId) {
+            const student = App.students.find(s => s.id === studentId);
+            if (!student) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">确认删除</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700">确定要删除学生 <span class="font-bold text-red-600">${student.name}</span> 吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销，将同时删除该学生的所有成绩和考勤记录。</p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button id="cancelDeleteBtn"
+                                class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                            取消
+                        </button>
+                        <button id="confirmDeleteBtn" data-id="${studentId}"
+                                class="px-4 py-2 bg-red-500 text-white rounded-lg btn-transition hover:bg-red-600">
+                            确认删除
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定按钮事件
+            document.getElementById('cancelDeleteBtn').addEventListener('click', closeModal);
+            document.getElementById('confirmDeleteBtn').addEventListener('click', handleDeleteStudent);
+        }
+        
+        // 处理删除学生
+        function handleDeleteStudent(event) {
+            const studentId = parseInt(event.target.dataset.id);
+            
+            // 删除学生
+            App.students = App.students.filter(s => s.id !== studentId);
+            
+            // 删除相关的成绩和考勤记录
+            const student = App.students.find(s => s.id === studentId);
+            if (student) {
+                App.grades = App.grades.filter(g => g.studentId !== student.studentId);
+                App.attendance = App.attendance.filter(a => a.studentId !== student.studentId);
+            }
+            
+            // 从选中列表中移除
+            App.selectedStudents.delete(studentId);
+            
+            saveData();
+            closeModal();
+            showToast('学生删除成功', 'success');
+            renderStudentsTable();
+            updateClassFilters();
+        }
+        
+        // 处理批量删除学生
+        function handleDeleteSelectedStudents() {
+            if (App.selectedStudents.size === 0) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">确认批量删除</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700">确定要删除选中的 <span class="font-bold text-red-600">${App.selectedStudents.size}</span> 个学生吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销，将同时删除这些学生的所有成绩和考勤记录。</p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button id="cancelBatchDeleteBtn"
+                                class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                            取消
+                        </button>
+                        <button id="confirmBatchDeleteBtn"
+                                class="px-4 py-2 bg-red-500 text-white rounded-lg btn-transition hover:bg-red-600">
+                            确认删除
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定按钮事件
+            document.getElementById('cancelBatchDeleteBtn').addEventListener('click', closeModal);
+            document.getElementById('confirmBatchDeleteBtn').addEventListener('click', confirmBatchDeleteStudents);
+        }
+        
+        // 确认批量删除
+        function confirmBatchDeleteStudents() {
+            const studentIdsToDelete = Array.from(App.selectedStudents);
+            
+            studentIdsToDelete.forEach(studentId => {
+                const student = App.students.find(s => s.id === studentId);
+                if (student) {
+                    // 删除相关的成绩和考勤记录
+                    App.grades = App.grades.filter(g => g.studentId !== student.studentId);
+                    App.attendance = App.attendance.filter(a => a.studentId !== student.studentId);
+                }
+            });
+            
+            // 删除学生
+            App.students = App.students.filter(s => !App.selectedStudents.has(s.id));
+            
+            // 清空选中列表
+            App.selectedStudents.clear();
+            
+            saveData();
+            closeModal();
+            showToast(`成功删除 ${studentIdsToDelete.length} 个学生`, 'success');
+            renderStudentsTable();
+            updateClassFilters();
+        }
+        
+        // 初始化课程管理页面
+        function initCoursesPage() {
+            renderCoursesTable();
+            
+            // 绑定事件
+            document.getElementById('courseSearch').addEventListener('input', renderCoursesTable);
+            document.getElementById('addCourseBtn').addEventListener('click', showAddCourseModal);
+        }
+        
+        // 渲染课程列表
+        function renderCoursesTable() {
+            const searchTerm = document.getElementById('courseSearch').value.toLowerCase();
+            const tableBody = document.getElementById('coursesTableBody');
+            const noCourses = document.getElementById('noCourses');
+            
+            // 过滤课程数据
+            let filteredCourses = App.courses.filter(course => {
+                return course.name.toLowerCase().includes(searchTerm) || 
+                       course.courseId.toLowerCase().includes(searchTerm) ||
+                       course.teacher.toLowerCase().includes(searchTerm);
+            });
+            
+            if (filteredCourses.length === 0) {
+                tableBody.innerHTML = '';
+                noCourses.classList.remove('hidden');
+                return;
+            }
+            
+            noCourses.classList.add('hidden');
+            
+            // 渲染表格
+            tableBody.innerHTML = filteredCourses.map(course => `
+                <tr class="table-row-hover border-t border-gray-200">
+                    <td class="px-4 py-3 text-sm text-gray-700">${course.courseId}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700 font-medium">${course.name}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${course.teacher}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${course.credits}</td>
+                    <td class="px-4 py-3">
+                        <div class="flex space-x-2">
+                            <button class="text-indigo-600 hover:text-indigo-900 editCourseBtn" data-id="${course.id}">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button class="text-red-600 hover:text-red-900 deleteCourseBtn" data-id="${course.id}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // 绑定事件
+            document.querySelectorAll('.editCourseBtn').forEach(btn => {
+                btn.addEventListener('click', () => showEditCourseModal(parseInt(btn.dataset.id)));
+            });
+            
+            document.querySelectorAll('.deleteCourseBtn').forEach(btn => {
+                btn.addEventListener('click', () => showDeleteCourseConfirm(parseInt(btn.dataset.id)));
+            });
+        }
+        
+        // 显示添加课程模态框
+        function showAddCourseModal() {
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">添加课程</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="addCourseForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">课程编号 *</label>
+                                <input type="text" id="newCourseId" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入课程编号">
+                                <p id="newCourseIdError" class="text-red-500 text-sm mt-1 hidden">请输入课程编号</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">课程名称 *</label>
+                                <input type="text" id="newCourseName" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入课程名称">
+                                <p id="newCourseNameError" class="text-red-500 text-sm mt-1 hidden">请输入课程名称</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">授课教师 *</label>
+                                <input type="text" id="newCourseTeacher" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入授课教师">
+                                <p id="newCourseTeacherError" class="text-red-500 text-sm mt-1 hidden">请输入授课教师</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">学分 *</label>
+                                <input type="number" id="newCourseCredits" required min="1" max="10"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入学分">
+                                <p id="newCourseCreditsError" class="text-red-500 text-sm mt-1 hidden">请输入学分</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelAddCourseBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            document.getElementById('addCourseForm').addEventListener('submit', handleAddCourse);
+            document.getElementById('cancelAddCourseBtn').addEventListener('click', closeModal);
+        }
+        
+        // 处理添加课程
+        function handleAddCourse(event) {
+            event.preventDefault();
+            
+            const courseId = document.getElementById('newCourseId').value.trim();
+            const name = document.getElementById('newCourseName').value.trim();
+            const teacher = document.getElementById('newCourseTeacher').value.trim();
+            const credits = parseInt(document.getElementById('newCourseCredits').value);
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!courseId) {
+                document.getElementById('newCourseIdError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newCourseIdError').classList.add('hidden');
+            }
+            
+            if (!name) {
+                document.getElementById('newCourseNameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newCourseNameError').classList.add('hidden');
+            }
+            
+            if (!teacher) {
+                document.getElementById('newCourseTeacherError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newCourseTeacherError').classList.add('hidden');
+            }
+            
+            if (!credits || credits < 1 || credits > 10) {
+                document.getElementById('newCourseCreditsError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newCourseCreditsError').classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 检查课程编号是否已存在
+            const existingCourse = App.courses.find(c => c.courseId === courseId);
+            if (existingCourse) {
+                showToast('课程编号已存在', 'error');
+                return;
+            }
+            
+            // 创建新课程
+            const newId = App.courses.length > 0 ? Math.max(...App.courses.map(c => c.id)) + 1 : 1;
+            const newCourse = {
+                id: newId,
+                courseId: courseId,
+                name: name,
+                teacher: teacher,
+                credits: credits
+            };
+            
+            App.courses.push(newCourse);
+            saveData();
+            
+            closeModal();
+            showToast('课程添加成功', 'success');
+            renderCoursesTable();
+        }
+        
+        // 显示编辑课程模态框
+        function showEditCourseModal(courseId) {
+            const course = App.courses.find(c => c.id === courseId);
+            if (!course) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">编辑课程</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="editCourseForm" class="space-y-4">
+                        <input type="hidden" id="editCourseId" value="${course.id}">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">课程编号 *</label>
+                                <input type="text" id="editCourseCourseId" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${course.courseId}">
+                                <p id="editCourseCourseIdError" class="text-red-500 text-sm mt-1 hidden">请输入课程编号</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">课程名称 *</label>
+                                <input type="text" id="editCourseName" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${course.name}">
+                                <p id="editCourseNameError" class="text-red-500 text-sm mt-1 hidden">请输入课程名称</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">授课教师 *</label>
+                                <input type="text" id="editCourseTeacher" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${course.teacher}">
+                                <p id="editCourseTeacherError" class="text-red-500 text-sm mt-1 hidden">请输入授课教师</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">学分 *</label>
+                                <input type="number" id="editCourseCredits" required min="1" max="10"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${course.credits}">
+                                <p id="editCourseCreditsError" class="text-red-500 text-sm mt-1 hidden">请输入学分</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelEditCourseBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            document.getElementById('editCourseForm').addEventListener('submit', handleEditCourse);
+            document.getElementById('cancelEditCourseBtn').addEventListener('click', closeModal);
+        }
+        
+        // 处理编辑课程
+        function handleEditCourse(event) {
+            event.preventDefault();
+            
+            const id = parseInt(document.getElementById('editCourseId').value);
+            const courseId = document.getElementById('editCourseCourseId').value.trim();
+            const name = document.getElementById('editCourseName').value.trim();
+            const teacher = document.getElementById('editCourseTeacher').value.trim();
+            const credits = parseInt(document.getElementById('editCourseCredits').value);
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!courseId) {
+                document.getElementById('editCourseCourseIdError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editCourseCourseIdError').classList.add('hidden');
+            }
+            
+            if (!name) {
+                document.getElementById('editCourseNameError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editCourseNameError').classList.add('hidden');
+            }
+            
+            if (!teacher) {
+                document.getElementById('editCourseTeacherError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editCourseTeacherError').classList.add('hidden');
+            }
+            
+            if (!credits || credits < 1 || credits > 10) {
+                document.getElementById('editCourseCreditsError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editCourseCreditsError').classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 检查课程编号是否已存在（排除当前课程）
+            const existingCourse = App.courses.find(c => c.courseId === courseId && c.id !== id);
+            if (existingCourse) {
+                showToast('课程编号已存在', 'error');
+                return;
+            }
+            
+            // 更新课程信息
+            const courseIndex = App.courses.findIndex(c => c.id === id);
+            if (courseIndex !== -1) {
+                App.courses[courseIndex] = {
+                    ...App.courses[courseIndex],
+                    courseId: courseId,
+                    name: name,
+                    teacher: teacher,
+                    credits: credits
+                };
+                
+                saveData();
+                closeModal();
+                showToast('课程信息更新成功', 'success');
+                renderCoursesTable();
+            }
+        }
+        
+        // 显示删除课程确认对话框
+        function showDeleteCourseConfirm(courseId) {
+            const course = App.courses.find(c => c.id === courseId);
+            if (!course) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">确认删除</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700">确定要删除课程 <span class="font-bold text-red-600">${course.name}</span> 吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销，将同时删除该课程的所有成绩记录。</p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button id="cancelDeleteCourseBtn"
+                                class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                            取消
+                        </button>
+                        <button id="confirmDeleteCourseBtn" data-id="${courseId}"
+                                class="px-4 py-2 bg-red-500 text-white rounded-lg btn-transition hover:bg-red-600">
+                            确认删除
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定按钮事件
+            document.getElementById('cancelDeleteCourseBtn').addEventListener('click', closeModal);
+            document.getElementById('confirmDeleteCourseBtn').addEventListener('click', handleDeleteCourse);
+        }
+        
+        // 处理删除课程
+        function handleDeleteCourse(event) {
+            const courseId = parseInt(event.target.dataset.id);
+            const course = App.courses.find(c => c.id === courseId);
+            
+            if (course) {
+                // 删除相关的成绩记录
+                App.grades = App.grades.filter(g => g.courseId !== course.courseId);
+            }
+            
+            // 删除课程
+            App.courses = App.courses.filter(c => c.id !== courseId);
+            
+            saveData();
+            closeModal();
+            showToast('课程删除成功', 'success');
+            renderCoursesTable();
+        }
+        
+        // 初始化成绩管理页面
+        function initGradesPage() {
+            updateGradeFilters();
+            renderGradesTable();
+            
+            // 绑定事件
+            document.getElementById('queryGradesBtn').addEventListener('click', renderGradesTable);
+            document.getElementById('addGradeBtn').addEventListener('click', showAddGradeModal);
+        }
+        
+        // 更新成绩筛选选项
+        function updateGradeFilters() {
+            // 更新课程筛选选项
+            const courseSelect = document.getElementById('gradeCourseFilter');
+            if (courseSelect) {
+                const currentValue = courseSelect.value;
+                courseSelect.innerHTML = '<option value="">所有课程</option>';
+                App.courses.forEach(course => {
+                    const option = document.createElement('option');
+                    option.value = course.courseId;
+                    option.textContent = course.name;
+                    if (currentValue === course.courseId) {
+                        option.selected = true;
+                    }
+                    courseSelect.appendChild(option);
+                });
+            }
+        }
+        
+        // 渲染成绩列表
+        function renderGradesTable() {
+            const classFilter = document.getElementById('gradeClassFilter').value;
+            const courseFilter = document.getElementById('gradeCourseFilter').value;
+            const tableBody = document.getElementById('gradesTableBody');
+            const noGrades = document.getElementById('noGrades');
+            
+            // 过滤成绩数据
+            let filteredGrades = App.grades.filter(grade => {
+                const matchesClass = !classFilter || grade.className === classFilter;
+                const matchesCourse = !courseFilter || grade.courseId === courseFilter;
+                return matchesClass && matchesCourse;
+            });
+            
+            // 按成绩降序排序
+            filteredGrades.sort((a, b) => b.score - a.score);
+            
+            if (filteredGrades.length === 0) {
+                tableBody.innerHTML = '';
+                noGrades.classList.remove('hidden');
+                // 重置统计数据
+                document.getElementById('gradeAverage').textContent = '0';
+                document.getElementById('gradeMax').textContent = '0';
+                document.getElementById('gradeMin').textContent = '0';
+                return;
+            }
+            
+            noGrades.classList.add('hidden');
+            
+            // 计算统计数据
+            const scores = filteredGrades.map(g => g.score);
+            const average = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+            const max = Math.max(...scores);
+            const min = Math.min(...scores);
+            
+            document.getElementById('gradeAverage').textContent = average;
+            document.getElementById('gradeMax').textContent = max;
+            document.getElementById('gradeMin').textContent = min;
+            
+            // 渲染表格
+            tableBody.innerHTML = filteredGrades.map((grade, index) => `
+                <tr class="table-row-hover border-t border-gray-200">
+                    <td class="px-4 py-3 text-sm text-gray-700">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium ${
+                            index === 0 ? 'bg-yellow-100 text-yellow-800' :
+                            index === 1 ? 'bg-gray-200 text-gray-800' :
+                            index === 2 ? 'bg-orange-100 text-orange-800' :
+                            'bg-gray-100 text-gray-700'
+                        }">
+                            第${index + 1}名
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${grade.studentId}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700 font-medium">${grade.studentName}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${grade.className}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${grade.courseName}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-1 rounded-lg text-sm font-medium ${
+                            grade.score >= 90 ? 'bg-green-100 text-green-800' :
+                            grade.score >= 80 ? 'bg-blue-100 text-blue-800' :
+                            grade.score >= 60 ? 'bg-yellow-100 text-yellow-800' :
+                            'bg-red-100 text-red-800'
+                        }">
+                            ${grade.score}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="flex space-x-2">
+                            <button class="text-indigo-600 hover:text-indigo-900 editGradeBtn" data-id="${grade.id}">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button class="text-red-600 hover:text-red-900 deleteGradeBtn" data-id="${grade.id}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // 绑定事件
+            document.querySelectorAll('.editGradeBtn').forEach(btn => {
+                btn.addEventListener('click', () => showEditGradeModal(parseInt(btn.dataset.id)));
+            });
+            
+            document.querySelectorAll('.deleteGradeBtn').forEach(btn => {
+                btn.addEventListener('click', () => showDeleteGradeConfirm(parseInt(btn.dataset.id)));
+            });
+        }
+        
+        // 显示添加成绩模态框
+        function showAddGradeModal() {
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">录入成绩</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="addGradeForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">选择学生 *</label>
+                                <select id="newGradeStudent" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                    <option value="">请选择学生</option>
+                                    ${App.students.map(student => `
+                                        <option value="${student.id}|${student.studentId}|${student.name}|${student.class}">
+                                            ${student.name} (${student.studentId} - ${student.class})
+                                        </option>
+                                    `).join('')}
+                                </select>
+                                <p id="newGradeStudentError" class="text-red-500 text-sm mt-1 hidden">请选择学生</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">选择课程 *</label>
+                                <select id="newGradeCourse" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                    <option value="">请选择课程</option>
+                                    ${App.courses.map(course => `
+                                        <option value="${course.id}|${course.courseId}|${course.name}">
+                                            ${course.name} (${course.courseId})
+                                        </option>
+                                    `).join('')}
+                                </select>
+                                <p id="newGradeCourseError" class="text-red-500 text-sm mt-1 hidden">请选择课程</p>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">成绩 *</label>
+                                <input type="number" id="newGradeScore" required min="0" max="100"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       placeholder="请输入成绩 (0-100)">
+                                <p id="newGradeScoreError" class="text-red-500 text-sm mt-1 hidden">请输入有效成绩 (0-100)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelAddGradeBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            document.getElementById('addGradeForm').addEventListener('submit', handleAddGrade);
+            document.getElementById('cancelAddGradeBtn').addEventListener('click', closeModal);
+        }
+        
+        // 处理添加成绩
+        function handleAddGrade(event) {
+            event.preventDefault();
+            
+            const studentValue = document.getElementById('newGradeStudent').value;
+            const courseValue = document.getElementById('newGradeCourse').value;
+            const score = parseInt(document.getElementById('newGradeScore').value);
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!studentValue) {
+                document.getElementById('newGradeStudentError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newGradeStudentError').classList.add('hidden');
+            }
+            
+            if (!courseValue) {
+                document.getElementById('newGradeCourseError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newGradeCourseError').classList.add('hidden');
+            }
+            
+            if (isNaN(score) || score < 0 || score > 100) {
+                document.getElementById('newGradeScoreError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newGradeScoreError').classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 解析学生和课程信息
+            const [studentId, studentStudentId, studentName, studentClass] = studentValue.split('|');
+            const [courseId, courseCourseId, courseName] = courseValue.split('|');
+            
+            // 检查该学生该课程是否已有成绩
+            const existingGrade = App.grades.find(g => 
+                g.studentId === studentStudentId && g.courseId === courseCourseId
+            );
+            
+            if (existingGrade) {
+                showToast('该学生该课程已有成绩记录', 'error');
+                return;
+            }
+            
+            // 创建新成绩
+            const newId = App.grades.length > 0 ? Math.max(...App.grades.map(g => g.id)) + 1 : 1;
+            const newGrade = {
+                id: newId,
+                studentId: studentStudentId,
+                studentName: studentName,
+                className: studentClass,
+                courseId: courseCourseId,
+                courseName: courseName,
+                score: score
+            };
+            
+            App.grades.push(newGrade);
+            saveData();
+            
+            closeModal();
+            showToast('成绩录入成功', 'success');
+            renderGradesTable();
+        }
+        
+        // 显示编辑成绩模态框
+        function showEditGradeModal(gradeId) {
+            const grade = App.grades.find(g => g.id === gradeId);
+            if (!grade) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">编辑成绩</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="editGradeForm" class="space-y-4">
+                        <input type="hidden" id="editGradeId" value="${grade.id}">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">学生</label>
+                                <input type="text" disabled
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-500"
+                                       value="${grade.studentName} (${grade.studentId})">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">课程</label>
+                                <input type="text" disabled
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-500"
+                                       value="${grade.courseName}">
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">成绩 *</label>
+                                <input type="number" id="editGradeScore" required min="0" max="100"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${grade.score}">
+                                <p id="editGradeScoreError" class="text-red-500 text-sm mt-1 hidden">请输入有效成绩 (0-100)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelEditGradeBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            document.getElementById('editGradeForm').addEventListener('submit', handleEditGrade);
+            document.getElementById('cancelEditGradeBtn').addEventListener('click', closeModal);
+        }
+        
+        // 处理编辑成绩
+        function handleEditGrade(event) {
+            event.preventDefault();
+            
+            const id = parseInt(document.getElementById('editGradeId').value);
+            const score = parseInt(document.getElementById('editGradeScore').value);
+            
+            // 表单校验
+            if (isNaN(score) || score < 0 || score > 100) {
+                document.getElementById('editGradeScoreError').classList.remove('hidden');
+                return;
+            }
+            
+            // 更新成绩
+            const gradeIndex = App.grades.findIndex(g => g.id === id);
+            if (gradeIndex !== -1) {
+                App.grades[gradeIndex].score = score;
+                saveData();
+                closeModal();
+                showToast('成绩更新成功', 'success');
+                renderGradesTable();
+            }
+        }
+        
+        // 显示删除成绩确认对话框
+        function showDeleteGradeConfirm(gradeId) {
+            const grade = App.grades.find(g => g.id === gradeId);
+            if (!grade) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">确认删除</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700">确定要删除 <span class="font-bold">${grade.studentName}</span> 的 <span class="font-bold">${grade.courseName}</span> 成绩吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销。</p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button id="cancelDeleteGradeBtn"
+                                class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                            取消
+                        </button>
+                        <button id="confirmDeleteGradeBtn" data-id="${gradeId}"
+                                class="px-4 py-2 bg-red-500 text-white rounded-lg btn-transition hover:bg-red-600">
+                            确认删除
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定按钮事件
+            document.getElementById('cancelDeleteGradeBtn').addEventListener('click', closeModal);
+            document.getElementById('confirmDeleteGradeBtn').addEventListener('click', handleDeleteGrade);
+        }
+        
+        // 处理删除成绩
+        function handleDeleteGrade(event) {
+            const gradeId = parseInt(event.target.dataset.id);
+            
+            // 删除成绩
+            App.grades = App.grades.filter(g => g.id !== gradeId);
+            
+            saveData();
+            closeModal();
+            showToast('成绩删除成功', 'success');
+            renderGradesTable();
+        }
+        
+        // 初始化考勤管理页面
+        function initAttendancePage() {
+            // 设置默认日期为今天
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('attendanceDate').value = today;
+            
+            renderAttendanceTable();
+            
+            // 绑定事件
+            document.getElementById('queryAttendanceBtn').addEventListener('click', renderAttendanceTable);
+            document.getElementById('addAttendanceBtn').addEventListener('click', showAddAttendanceModal);
+        }
+        
+        // 渲染考勤列表
+        function renderAttendanceTable() {
+            const classFilter = document.getElementById('attendanceClassFilter').value;
+            const dateFilter = document.getElementById('attendanceDate').value;
+            const tableBody = document.getElementById('attendanceTableBody');
+            const noAttendance = document.getElementById('noAttendance');
+            
+            // 过滤考勤数据
+            let filteredAttendance = App.attendance.filter(attendance => {
+                const matchesClass = !classFilter || attendance.className === classFilter;
+                const matchesDate = !dateFilter || attendance.date === dateFilter;
+                return matchesClass && matchesDate;
+            });
+            
+            if (filteredAttendance.length === 0) {
+                tableBody.innerHTML = '';
+                noAttendance.classList.remove('hidden');
+                // 重置统计数据
+                document.getElementById('attendanceTotal').textContent = '0';
+                document.getElementById('attendancePresent').textContent = '0';
+                document.getElementById('attendanceLeave').textContent = '0';
+                document.getElementById('attendanceLate').textContent = '0';
+                return;
+            }
+            
+            noAttendance.classList.add('hidden');
+            
+            // 计算统计数据
+            const total = filteredAttendance.length;
+            const present = filteredAttendance.filter(a => a.status === 'present').length;
+            const leave = filteredAttendance.filter(a => a.status === 'leave').length;
+            const late = filteredAttendance.filter(a => a.status === 'late').length;
+            
+            document.getElementById('attendanceTotal').textContent = total;
+            document.getElementById('attendancePresent').textContent = present;
+            document.getElementById('attendanceLeave').textContent = leave;
+            document.getElementById('attendanceLate').textContent = late;
+            
+            // 渲染表格
+            tableBody.innerHTML = filteredAttendance.map(attendance => `
+                <tr class="table-row-hover border-t border-gray-200">
+                    <td class="px-4 py-3 text-sm text-gray-700">${attendance.date}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${attendance.studentId}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700 font-medium">${attendance.studentName}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">${attendance.className}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-1 rounded-lg text-sm font-medium ${
+                            attendance.status === 'present' ? 'bg-green-100 text-green-800' :
+                            attendance.status === 'leave' ? 'bg-yellow-100 text-yellow-800' :
+                            attendance.status === 'late' ? 'bg-orange-100 text-orange-800' :
+                            'bg-red-100 text-red-800'
+                        }">
+                            ${
+                                attendance.status === 'present' ? '出勤' :
+                                attendance.status === 'leave' ? '请假' :
+                                attendance.status === 'late' ? '迟到' :
+                                '缺勤'
+                            }
+                        </span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="flex space-x-2">
+                            <button class="text-indigo-600 hover:text-indigo-900 editAttendanceBtn" data-id="${attendance.id}">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button class="text-red-600 hover:text-red-900 deleteAttendanceBtn" data-id="${attendance.id}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // 绑定事件
+            document.querySelectorAll('.editAttendanceBtn').forEach(btn => {
+                btn.addEventListener('click', () => showEditAttendanceModal(parseInt(btn.dataset.id)));
+            });
+            
+            document.querySelectorAll('.deleteAttendanceBtn').forEach(btn => {
+                btn.addEventListener('click', () => showDeleteAttendanceConfirm(parseInt(btn.dataset.id)));
+            });
+        }
+        
+        // 显示添加考勤模态框
+        function showAddAttendanceModal() {
+            const today = new Date().toISOString().split('T')[0];
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">录入考勤</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="addAttendanceForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">选择学生 *</label>
+                                <select id="newAttendanceStudent" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                    <option value="">请选择学生</option>
+                                    ${App.students.map(student => `
+                                        <option value="${student.id}|${student.studentId}|${student.name}|${student.class}">
+                                            ${student.name} (${student.studentId} - ${student.class})
+                                        </option>
+                                    `).join('')}
+                                </select>
+                                <p id="newAttendanceStudentError" class="text-red-500 text-sm mt-1 hidden">请选择学生</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">日期 *</label>
+                                <input type="date" id="newAttendanceDate" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${today}">
+                                <p id="newAttendanceDateError" class="text-red-500 text-sm mt-1 hidden">请选择日期</p>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">考勤状态 *</label>
+                                <select id="newAttendanceStatus" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                    <option value="">请选择状态</option>
+                                    <option value="present">出勤</option>
+                                    <option value="leave">请假</option>
+                                    <option value="late">迟到</option>
+                                    <option value="absent">缺勤</option>
+                                </select>
+                                <p id="newAttendanceStatusError" class="text-red-500 text-sm mt-1 hidden">请选择考勤状态</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelAddAttendanceBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            document.getElementById('addAttendanceForm').addEventListener('submit', handleAddAttendance);
+            document.getElementById('cancelAddAttendanceBtn').addEventListener('click', closeModal);
+        }
+        
+        // 处理添加考勤
+        function handleAddAttendance(event) {
+            event.preventDefault();
+            
+            const studentValue = document.getElementById('newAttendanceStudent').value;
+            const date = document.getElementById('newAttendanceDate').value;
+            const status = document.getElementById('newAttendanceStatus').value;
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!studentValue) {
+                document.getElementById('newAttendanceStudentError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newAttendanceStudentError').classList.add('hidden');
+            }
+            
+            if (!date) {
+                document.getElementById('newAttendanceDateError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newAttendanceDateError').classList.add('hidden');
+            }
+            
+            if (!status) {
+                document.getElementById('newAttendanceStatusError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('newAttendanceStatusError').classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 解析学生信息
+            const [studentId, studentStudentId, studentName, studentClass] = studentValue.split('|');
+            
+            // 检查该学生该日期是否已有考勤记录
+            const existingAttendance = App.attendance.find(a => 
+                a.studentId === studentStudentId && a.date === date
+            );
+            
+            if (existingAttendance) {
+                showToast('该学生该日期已有考勤记录', 'error');
+                return;
+            }
+            
+            // 创建新考勤记录
+            const newId = App.attendance.length > 0 ? Math.max(...App.attendance.map(a => a.id)) + 1 : 1;
+            const newAttendance = {
+                id: newId,
+                date: date,
+                studentId: studentStudentId,
+                studentName: studentName,
+                className: studentClass,
+                status: status
+            };
+            
+            App.attendance.push(newAttendance);
+            saveData();
+            
+            closeModal();
+            showToast('考勤录入成功', 'success');
+            renderAttendanceTable();
+        }
+        
+        // 显示编辑考勤模态框
+        function showEditAttendanceModal(attendanceId) {
+            const attendance = App.attendance.find(a => a.id === attendanceId);
+            if (!attendance) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">编辑考勤</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="editAttendanceForm" class="space-y-4">
+                        <input type="hidden" id="editAttendanceId" value="${attendance.id}">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">学生</label>
+                                <input type="text" disabled
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-500"
+                                       value="${attendance.studentName} (${attendance.studentId})">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">日期</label>
+                                <input type="date" id="editAttendanceDate" required
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none"
+                                       value="${attendance.date}">
+                                <p id="editAttendanceDateError" class="text-red-500 text-sm mt-1 hidden">请选择日期</p>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">考勤状态 *</label>
+                                <select id="editAttendanceStatus" required
+                                        class="w-full px-3 py-2 border border-gray-300 rounded-lg input-focus outline-none appearance-none bg-white">
+                                    <option value="">请选择状态</option>
+                                    <option value="present" ${attendance.status === 'present' ? 'selected' : ''}>出勤</option>
+                                    <option value="leave" ${attendance.status === 'leave' ? 'selected' : ''}>请假</option>
+                                    <option value="late" ${attendance.status === 'late' ? 'selected' : ''}>迟到</option>
+                                    <option value="absent" ${attendance.status === 'absent' ? 'selected' : ''}>缺勤</option>
+                                </select>
+                                <p id="editAttendanceStatusError" class="text-red-500 text-sm mt-1 hidden">请选择考勤状态</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3 mt-6">
+                            <button type="button" id="cancelEditAttendanceBtn"
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                                取消
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg btn-transition hover:from-indigo-600 hover:to-purple-700">
+                                保存
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定表单提交事件
+            document.getElementById('editAttendanceForm').addEventListener('submit', handleEditAttendance);
+            document.getElementById('cancelEditAttendanceBtn').addEventListener('click', closeModal);
+        }
+        
+        // 处理编辑考勤
+        function handleEditAttendance(event) {
+            event.preventDefault();
+            
+            const id = parseInt(document.getElementById('editAttendanceId').value);
+            const date = document.getElementById('editAttendanceDate').value;
+            const status = document.getElementById('editAttendanceStatus').value;
+            
+            // 表单校验
+            let isValid = true;
+            
+            if (!date) {
+                document.getElementById('editAttendanceDateError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editAttendanceDateError').classList.add('hidden');
+            }
+            
+            if (!status) {
+                document.getElementById('editAttendanceStatusError').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('editAttendanceStatusError').classList.add('hidden');
+            }
+            
+            if (!isValid) return;
+            
+            // 更新考勤记录
+            const attendanceIndex = App.attendance.findIndex(a => a.id === id);
+            if (attendanceIndex !== -1) {
+                App.attendance[attendanceIndex].date = date;
+                App.attendance[attendanceIndex].status = status;
+                saveData();
+                closeModal();
+                showToast('考勤记录更新成功', 'success');
+                renderAttendanceTable();
+            }
+        }
+        
+        // 显示删除考勤确认对话框
+        function showDeleteAttendanceConfirm(attendanceId) {
+            const attendance = App.attendance.find(a => a.id === attendanceId);
+            if (!attendance) return;
+            
+            const content = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800">确认删除</h3>
+                        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                            <i class="fa fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-700">确定要删除 <span class="font-bold">${attendance.studentName}</span> 在 <span class="font-bold">${attendance.date}</span> 的考勤记录吗？</p>
+                        <p class="text-gray-500 text-sm mt-2">此操作无法撤销。</p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button id="cancelDeleteAttendanceBtn"
+                                class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 btn-transition hover:bg-gray-50">
+                            取消
+                        </button>
+                        <button id="confirmDeleteAttendanceBtn" data-id="${attendanceId}"
+                                class="px-4 py-2 bg-red-500 text-white rounded-lg btn-transition hover:bg-red-600">
+                            确认删除
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            showModal(content);
+            
+            // 绑定按钮事件
+            document.getElementById('cancelDeleteAttendanceBtn').addEventListener('click', closeModal);
+            document.getElementById('confirmDeleteAttendanceBtn').addEventListener('click', handleDeleteAttendance);
+        }
+        
+        // 处理删除考勤
+        function handleDeleteAttendance(event) {
+            const attendanceId = parseInt(event.target.dataset.id);
+            
+            // 删除考勤记录
+            App.attendance = App.attendance.filter(a => a.id !== attendanceId);
+            
+            saveData();
+            closeModal();
+            showToast('考勤记录删除成功', 'success');
+            renderAttendanceTable();
+        }
+        
+        // 应用初始化
+        function initApp() {
+            // 初始化示例数据
+            initSampleData();
+            
+            // 从本地存储加载数据
+            loadData();
+            
+            // 检查是否已登录
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                App.currentUser = JSON.parse(savedUser);
+                showApp();
+            } else {
+                showLoginPage();
+            }
+            
+            // 绑定事件
+            // 登录表单
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // 退出登录
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            
+            // 侧边栏导航
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchPage(item.dataset.page);
+                });
+            });
+            
+            // 移动端菜单切换
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                document.getElementById('sidebar').classList.toggle('open');
+            });
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
